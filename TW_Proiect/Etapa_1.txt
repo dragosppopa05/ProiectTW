@@ -1,0 +1,26 @@
+Cerința 01: liniile 1-2.
+Cerința 02: liniile 9-16.
+Cerința 03: cuvintele cheie apar "peste tot".
+Cerința 04: liniile 20-24.
+Cerința 05: body-ul este împărțit în header, main și footer.
+Cerința 06: spre exemplu (pentru tag-uri de secționare imbricate): liniile 145-167.
+Cerința 07: liniile 87-90.
+Cerința 08: liniile 39-78.
+Cerința 09: exemplu de paragraf (cu eticheta <p>): liniile 98-109, respectiv exemplu de listă de definiții (cu eticheta <dl): liniile 111-120.
+Cerința 10: liniile 124-143.
+Cerința 11: liniile 169-182.
+Cerința 12: liniile 149-165 (am făcut subpunctele a; b; c; e; f).
+Cerința 13: liniile 184-218, respectiv linia 461 (in footer, pentru subpunctul c).
+Cerința 14: liniile 220-245.
+Cerința 15: liniile 247-317.
+Cerința 16: liniile 319-360.
+Cerința 17: liniile 362-380.
+Cerința 18: liniile 463-475.
+Cerința 19: liniile 477-478.
+Cerința 20: am verificat cu validatorul HTML ca pagina este validă.
+
+Cerința bonus 01: liniile 382-405.
+Cerința bonus 02: liniile 407-416.
+Cerința bonus 03: liniile 418-440.
+Cerința bonus 04: liniile 480-483.
+Cerința bonus 05: liniile 442-454.
