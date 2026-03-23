@@ -7,6 +7,7 @@
 
 
     <title>Magazin online de fructe uscate și confiate</title>
+
     <meta charset="utf-8">
     <meta name="author" content="Dragoș Popa">
     <meta name="keywords" content="magazin, online, preț, fructe, uscate, confiate, deshidratate, delicioase, magazin online, fructe
@@ -23,6 +24,17 @@
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png">
     <link rel="manifest" href="./site.webmanifest">
 
+    <link rel="stylesheet" href="./resurse/CSS/general.css" type="text/css">
+    <link rel="stylesheet" href="./resurse/CSS/nav.css" type="text/css">
+    <link rel="stylesheet" href="./resurse/CSS/resetare.css" type="text/css">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fleur+De+Leah&display=swap" rel="stylesheet">
+
+
 
 </head>
 
@@ -34,434 +46,668 @@
 
     <header>
 
-        <h1>Magazinul online „Esența Naturii”</h1>
-
         <nav>
-            <ul>
-                <li>Acasa
+
+            <label id="hamburger_icon_meniu" for="ch-meniu">
+                <img src="resurse/imagini/hamburger_icon_meniu.png" alt="meniu">
+            </label>
+
+            <input type="checkbox" id="ch-meniu">
+
+            <ul class="meniu">
+
+                <li>
+                    <a href="#">
+                        <div id="acasa_text" class="text-icon">Acasă</div>
+                        <div id="acasa_icon" class="imagine-icon">
+                            <span class="fa-solid fa-house"></span>
+                        </div>
+                    </a>
+
                     <ul>
-                        <li><a href="#bine_ati_venit">Bine ați venit</a></li>
-                        <li><a href="#promotii">Promoții</a></li>
-                        <li><a href="#produse">Produse</a></li>
-                        <li><a href="#orar">Orar</a></li>
-                        <li><a href="#intrebari">Întrebări</a></li>
-                        <li><a href="#retete">Rețete</a></li>
+                        <li><a href="#bine_ati_venit">Bine ați venit!</a></li>
+                        <li><a href="#promotii">Promoții și oferte</a></li>
+                        <li><a href="#calendar_evenimente">Evenimente</a></li>
+                        <li><a href="#tabel_produse">Ofertă produse</a></li>
+                        <li><a href="#intrebari_frecvente">Întrebări frecvente</a></li>
+                        <li><a href="#videoclipuri_cu_beneficii_si_retete">Video rețete</a></li>
+                        <li><a href="#playlist_yt">Playlist YouTube</a></li>
                     </ul>
                 </li>
-                <li>Despre
+
+                <li>
+                    <a href="#">
+                        <div id="despre_text" class="text-icon">Despre</div>
+                        <div id="despre_icon" class="imagine-icon">
+                            <span class="fa-solid fa-circle-info"></span>
+                        </div>
+                    </a>
+
+
                     <ul>
-                        <li><a href="#prezentare">Prezentare</a></li>
-                        <li><a href="#istoric">Istoric</a></li>
-                        <li><a href="#galerie">Galerie</a></li>
+                        <li><a href="#acid_ascorbic_math_ml">Vitamina C</a></li>
+                        <li><a href="#brosura_pdf">Broșură rețete</a></li>
+                        <li><a href="#harta_interactiva_a_produselor">Harta produselor</a></li>
                     </ul>
+
                 </li>
-                <li>Produse
+
+                <li>
+                    <a href="#">
+                        <div id="produse_text" class="text-icon">Produse</div>
+                        <div id="produse_icon" class="imagine-icon">
+                            <span class="fa-solid fa-barcode"></span>
+                        </div>
+                    </a>
+
                     <ul>
-                        <li><a href="#fructe_uscate_(simple)">Fructe uscate (simple)</a></li>
-                        <li><a href="#fructe_confiate">Fructe confiate</a></li>
-                        <li><a href="#mixuri_energizante">Mixuri energizante</a></li>
+                        <li><a href="#produse">Tabel produse</a></li>
+                        <li><a href="#orar">Tabel orar</a></li>
+                        <li><a href="#statistici">Statistici relevante</a></li>
+                        <li><a href="#linkuri_utile">Linkuri utile</a></li>
                     </ul>
+
                 </li>
-                <li>Beneficii
+
+                <li>
+                    <a href="#">
+                        <div id="beneficii_text" class="text-icon">Beneficii</div>
+                        <div id="beneficii_icon" class="imagine-icon">
+                            <span class="fa-solid fa-face-grin"></span>
+                        </div>
+                    </a>
+
                     <ul>
-                        <li><a href="#beneficii_pentru_sanatate">Beneficii pentru sanatate</a></li>
-                        <li><a href="#beneficii_pentru_gust">Beneficii pentru gust</a></li>
+                        <li><a href="#statistici">Satisfacțiae clienți</a></li>
+                        <li><a href="#acid_ascorbic_math_ml">Vitamina C</a></li>
+                        <li><a href="#videoclipuri_cu_beneficii_si_retete">Video beneficii</a></li>
                     </ul>
+
                 </li>
-                <li>Contact
+
+                <li>
+                    <a href="#">
+                        <div id="contact_text" class="text-icon">Contact</div>
+                        <div id="contact_icon" class="imagine-icon">
+                            <span class="fa-solid fa-envelope"></span>
+                        </div>
+                    </a>
+
                     <ul>
-                        <li><a href="#date_de_contact">Date de contact</a></li>
-                        <li><a href="#program">Program</a></li>
+                        <li><a href="#orar">Program</a></li>
+                        <li><a href="#contact">Date de contact</a></li>
                     </ul>
+
                 </li>
+
             </ul>
+
         </nav>
+
+        <h1 class="fleur-de-leah-regular">Magazinul online „Esența Naturii” <i
+                class="fa-solid fa-seedling fa-bounce"></i> </h1>
 
     </header>
 
 
     <main>
 
-        <section id="bine_ati_venit">
+        <div id="grid-pagina">
 
-            <hgroup>
-                <h2>Bine ați venit!</h2>
-                <p class="subtitlu">Descoperiți gustul autentic al fructelor uscate și confiate.</p>
-            </hgroup>
+            <section id="bine_ati_venit">
 
-            <p class="introducere">Bine ați venit la magazinul online „Esența Naturii”! Vă invităm să explorați
-                sortimentele noastre de
-                fructe uscate și confiate, atent selecționate, pentru a vă oferi o experiență deosebită.</p>
+                <hgroup>
+                    <h2>Bine ați venit! <i class="fa-solid fa-leaf"></i></h2>
+                    <p class="subtitlu">Descoperiți gustul autentic al fructelor uscate și confiate.</p>
+                </hgroup>
 
+                <p class="introducere">Bine ați venit la magazinul online „Esența Naturii”! Vă invităm să explorați
+                    sortimentele noastre de
+                    fructe uscate și confiate, atent selecționate, pentru a vă oferi o experiență deosebită.</p>
 
-
-            <p>În <b>magazinul online</b> „Esența Naturii”, fructele uscate sunt vedetele raftului. Aici găsiți
-                <b>fructe deshidratate</b> precum caise,
-                curmale, smochine, prune și felii de mere (fără adaos de zahăr), toate procesate natural, fără adaos de
-                zahăr. Prețul acestor <b>fructe delicioase</b> este
-                unul accesibil,
-                iar calitatea este garantată. Fie că le consumați ca atare sau le adăugați în cereale, fructele noastre
-                uscate vă vor
-                răsplăti cu un gust autentic. Fiind fructe deshidratate cu grijă, ele păstrează toți nutrienții. Așadar,
-                răsfățați-vă cu
-                fructe delicioase din magazinul online „Esența Naturii” - alegerea perfectă pentru sănătatea
-                dumneavoastră!
-            </p>
-
-            <dl>
-                <dt>Fructe uscate</dt>
-                <dd>Fructe din care s-a eliminat apa prin uscare naturală sau artificială, păstrându-și nutrienții și
-                    concentrându-și gustul.</dd>
-                <dt>Fructe confiate</dt>
-                <dd>Fructe care au fost înlocuite parțial sau total cu sirop de zahăr, rezultând o textură moale și un
-                    gust dulce intens.</dd>
-                <dt>Fructe deshidratate</dt>
-                <dd>Sinonim pentru fructe uscate, obținute prin îndepărtarea apei pentru a preveni deteriorarea.</dd>
-            </dl>
-
-        </section>
-
-        <section id="evenimente">
-
-            <h2>Evenimente viitoare</h2>
-
-            <ol>
-                <li>
-                    <time datetime="2026-05-15T09:00">15 mai 2026, ora 9:00</time> -
-                    <b>Degustare de fructe confiate</b> - eveniment gratuit în magazinul nostru.
-                </li>
-                <li>
-                    <time datetime="2026-06-01T10:00">1 iunie 2026, ora 10:00</time> -
-                    <b>Lansarea unui mix nou</b> - oferim mostre pentru toți clienții.
-                </li>
-                <li>
-                    <time datetime="2026-07-20T11:00">20 iulie 2026, ora 11:00</time> -
-                    <b>Atelier de gătit cu fructe uscate</b> - înscrieri online.
-                </li>
-            </ol>
-
-        </section>
-
-        <section id="promotii">
-
-            <h2>Promoții și oferte speciale</h2>
-
-            <article>
-                <h3>Ofertă de weekend</h3>
-                <p><b>Magazinul online</b> „Esența Naturii” oferă <b>reduceri de <s>10%</s> <ins>15%</ins></b> la toate
-                    <b>fructele uscate și confiate</b> achiziționate în perioada 10-14 mai.
+                <p>În <b>magazinul online</b> „Esența Naturii”, fructele uscate sunt vedetele raftului. Aici găsiți
+                    <b>fructe deshidratate</b> precum caise,
+                    curmale, smochine, prune și felii de mere (fără adaos de zahăr), toate procesate natural, fără adaos
+                    de
+                    zahăr. Prețul acestor <b>fructe delicioase</b> este
+                    unul accesibil,
+                    iar calitatea este garantată. Fie că le consumați ca atare sau le adăugați în cereale, fructele
+                    noastre
+                    uscate vă vor
+                    răsplăti cu un gust autentic. Fiind fructe deshidratate cu grijă, ele păstrează toți nutrienții.
+                    Așadar,
+                    răsfățați-vă cu
+                    fructe delicioase din magazinul online „Esența Naturii” - alegerea perfectă pentru sănătatea
+                    dumneavoastră!
                 </p>
-                <p><strong>Ofertă limitată!</strong> Vă așteptăm să profitați de <b>prețuri</b> avantajoase la <b>fructe
-                        delicioase</b>. Este o <i lang="en">limited edition</i>.</p>
-            </article>
 
-            <article>
-                <h3>Pachet cadou</h3>
-                <p>Cumpărați un mix de <b>fructe deshidratate</b> și primiți gratuit un borcan cu miere naturală.</p>
-                <p>Aceste produse sunt considerate <i lang="en">superfoods</i> datorită concentrației ridicate de
-                    nutrienți. <abbr title="Fructe Uscate">F.U.</abbr> sunt ideale pentru gustări rapide, oferind un
-                    <i>energy boost</i> natural.
-                </p>
-            </article>
+                <dl>
+                    <dt>Fructe uscate</dt>
+                    <dd>Fructe din care s-a eliminat apa prin uscare naturală sau artificială, păstrându-și nutrienții
+                        și
+                        concentrându-și gustul.</dd>
+                    <dt>Fructe confiate</dt>
+                    <dd>Fructe care au fost înlocuite parțial sau total cu sirop de zahăr, rezultând o textură moale și
+                        un
+                        gust dulce intens.</dd>
+                    <dt>Fructe deshidratate</dt>
+                    <dd>Sinonim pentru fructe uscate, obținute prin îndepărtarea apei pentru a preveni deteriorarea.
+                    </dd>
+                </dl>
 
-        </section>
+            </section>
 
-        <figure>
-            
-            <picture>
-                <source srcset="./resurse/imagini/selectie-de-fructe-uscate-si-confiate-mica.jpg"
-                    media="(max-width: 600px)">
-                <source srcset="./resurse/imagini/selectie-de-fructe-uscate-si-confiate-medie.jpg"
-                    media="(max-width: 1200px)">
-                <img src="./resurse/imagini/selectie-de-fructe-uscate-si-confiate-mare.jpg"
-                    alt="Selecție de fructe uscate și confiate" title="Fructe uscate delicioase și naturale">
-            </picture>
-            
-            <figcaption>Selecție de fructe uscate și confiate din oferta noastră.</figcaption>
+            <section id="produse">
 
-        </figure>
+                <h2>Oferta noastră de produse</h2>
 
-        <section id="linkuri_utile">
+                <div class="container-tabel-produse">
 
-            <h2>Linkuri utile și resurse</h2>
+                    <table id="tabel_produse">
 
-            <ul>
-                <li>
-                    <a href="https://www.medlife.ro/articole-medicale/fructe-uscate-beneficii-recomandari-contraindicatii"
-                        target="_blank" rel="noopener noreferrer">
-                        Articol despre beneficiile fructelor uscate
-                    </a>
-                </li>
+                        <caption>Selecție de fructe uscate și confiate - prețuri și disponibilitate</caption>
 
-                <li>
-                    <a
-                        href="https://www.reteteonline.ro/retete-cu-fructe-uscate/deserturi-si-dulciuri/cu-fructe-confiate-si-uscate#reteta-mix-energizant">
-                        https://www.reteteonline.ro/retete-cu-fructe-uscate/<wbr>deserturi-si-dulciuri/<wbr>cu-fructe-confiate-si-uscate<wbr>#reteta-mix-energizant
-                    </a>
-                </li>
+                        <thead>
+                            <tr>
+                                <th>Produs</th>
+                                <th>Tip</th>
+                                <th>Cantitate</th>
+                                <th>Preț (lei)</th>
+                                <th>Stoc (kg)</th>
+                            </tr>
+                        </thead>
 
-                <li>
-                    <a href="./resurse/imagini/selectie-de-fructe-uscate-si-confiate-mare.jpg">
-                        <img src="./resurse/imagini/selectie-de-fructe-uscate-si-confiate-mica.jpg" alt="Fructe uscate"
-                            width="100" height="67">
-                    </a> - Click pe imagine pentru a vedea varianta mare.
-                </li>
+                        <tbody>
+                            <tr>
+                                <td>Caise</td>
+                                <td>uscate</td>
+                                <td>500 g</td>
+                                <td>18</td>
+                                <td>25</td>
+                            </tr>
+                            <tr>
+                                <td>Curmale</td>
+                                <td>uscate</td>
+                                <td>500 g</td>
+                                <td>15</td>
+                                <td>30</td>
+                            </tr>
+                            <tr>
+                                <td>Smochine</td>
+                                <td>confiate</td>
+                                <td>400 g</td>
+                                <td>22</td>
+                                <td>12</td>
+                            </tr>
+                            <tr>
+                                <td>Prune</td>
+                                <td>confiate</td>
+                                <td>400 g</td>
+                                <td>14</td>
+                                <td>20</td>
+                            </tr>
+                            <tr>
+                                <td>Felii de mare</td>
+                                <td>deshidratate</td>
+                                <td>400 g</td>
+                                <td>16</td>
+                                <td>10</td>
+                            </tr>
+                            <tr>
+                                <td>Mix energizant</td>
+                                <td>mix</td>
+                                <td>400 g</td>
+                                <td>28</td>
+                                <td>8</td>
+                            </tr>
+                        </tbody>
 
-                <li>
-                    <a href="./resurse/imagini/fructe-deshidratate-poza-de-descarcat.jpg"
-                        download="fructe-deshidratate-poza-descarcata.jpg">
-                        Descarcă o imagine cu fructe deshidratate.
-                    </a>
-                </li>
-            </ul>
+                        <tfoot>
+                            <tr>
+                                <td colspan="5">*Prețurile promoționale sunt valabile până la sfârșitul lunii.*</td>
+                            </tr>
+                        </tfoot>
 
-        </section>
+                    </table>
 
-        <section id="videoclipuri_cu_beneficii_si_retete">
-
-            <h2>Rețete video cu fructe uscate și confiate</h2>
-
-            <div class="container-iframe">
-
-                <div class="taburi-iframe">
-                    <a href="https://www.youtube.com/embed/pZBm_EsN0ao" target="iframe_video">Beneficiile fructelor
-                        uscate</a>
-                    <a href="https://www.youtube.com/embed/y6otDvmogyc" target="iframe_video">Rețetă pentru cirese
-                        confiate</a>
-                    <a href="https://www.youtube.com/embed/1BzV9y4tdrc" target="iframe_video">Rețetă pentru Granola (cu
-                        fructe uscate)</a>
                 </div>
 
-                <iframe width="560" height="315" src="https://www.youtube.com/embed/1BzV9y4tdrc" name="iframe_video"
-                    title="YouTube video player" frameborder="0"
-                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                    referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-                </iframe>
+            </section>
+
+            <section id="calendar_evenimente">
+
+                <h2>Evenimente viitoare</h2>
+
+                <ol>
+                    <li>
+                        <time datetime="2026-05-15T09:00">15 mai 2026, ora 9:00</time> -
+                        <b>Degustare de fructe confiate</b> - eveniment gratuit în magazinul nostru.
+                    </li>
+                    <li>
+                        <time datetime="2026-06-01T10:00">1 iunie 2026, ora 10:00</time> -
+                        <b>Lansarea unui mix nou</b> - oferim mostre pentru toți clienții.
+                    </li>
+                    <li>
+                        <time datetime="2026-07-20T11:00">20 iulie 2026, ora 11:00</time> -
+                        <b>Atelier de gătit cu fructe uscate</b> - înscrieri online.
+                    </li>
+                </ol>
+
+            </section>
+
+            <section id="anunturi">
+
+                <h3>Anunțuri</h3>
+
+                <p>În această secțiune vom posta anunțuri importante: modificări de program, oferte flash, produse noi,
+                    întreruperi temporare ale livrărilor etc.
+                </p>
+
+                <p><strong>Placeholder:</strong> spațiu pentru anunțuri curente.</p>
+
+            </section>
+
+            <section id="utilizatori_online">
+
+                <h3>Utilizatori online</h3>
+
+                <p>Aici va fi afișată lista utilizatorilor care sunt conectați în acest moment pe site.</p>
+
+                <p><strong>Placeholder:</strong> aici va fi afișată lista utilizatorilor activi.</p>
+
+            </section>
+
+            <section id="statistici">
+
+                <h2>Statistici relevante</h2>
+
+                <p>
+                    Stoc caise uscate:
+                    <meter value="8" min="0" max="50" low="15" high="35" optimum="40">
+                        8 kg (stoc scăzut)
+                    </meter>
+                </p>
+
+                <p>
+                    Satisfacția clienților:
+                    <meter value="9.2" min="0" max="10" low="4" high="8" optimum="10">
+                        9.2/10 (foarte mulțumiți)
+                    </meter>
+                </p>
+
+            </section>
+
+            <section id="server">
+
+                <h3>Date despre site și server</h3>
+
+                <p>Informații tehnice despre server, versiunea platformei, timpul de încărcare, starea conexiunilor și
+                    alte date de diagnostic. Aceste detalii sunt vizibile doar în scop administrativ.</p>
+
+                <p><strong>Placeholder:</strong> informații despre server, versiune, etc.</p>
+
+            </section>
+
+            <div id="diverse">
+
+                <section id="orar">
+
+                    <h2>Program de lucru și livrări</h2>
+
+                    <div class="container-tabel-orar">
+
+                        <table id="tabel_orar">
+
+                            <caption>Orarul magazinului online „Esența Naturii”</caption>
+
+                            <thead>
+                                <tr>
+                                    <th>Cod</th>
+                                    <th>Perioadă</th>
+                                    <th>Zi</th>
+                                    <th>Program dimineața</th>
+                                    <th>Pauză de masă</th>
+                                    <th>Program seara</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+
+                                <tr>
+                                    <td></td>
+                                    <td rowspan="5" class="exceptie-tabel">Zile lucrătoare</td>
+                                    <td>Luni</td>
+                                    <td>09:00 - 12:00</td>
+                                    <td>12:00 - 13:00</td>
+                                    <td>13:00 - 18:00 (public)<br>18:00 - 20:00 (livrări)</td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>Marți</td>
+                                    <td>09:00 - 12:00</td>
+                                    <td>12:00 - 13:00</td>
+                                    <td>13:00 - 18:00 (public)<br>18:00 - 20:00 (livrări)</td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>Miercuri</td>
+                                    <td>09:00 - 12:00</td>
+                                    <td>12:00 - 13:00</td>
+                                    <td>13:00 - 18:00 (public)<br>18:00 - 20:00 (livrări)</td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>Joi</td>
+                                    <td>09:00 - 12:00</td>
+                                    <td>12:00 - 13:00</td>
+                                    <td>13:00 - 18:00 (public)<br>18:00 - 20:00 (livrări)</td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>Vineri</td>
+                                    <td>09:00 - 12:00</td>
+                                    <td>12:00 - 13:00</td>
+                                    <td>13:00 - 18:00 (public)<br>18:00 - 20:00 (livrări)</td>
+                                </tr>
+
+                                <tr>
+                                    <td></td>
+                                    <td rowspan="2" class="exceptie-tabel">Weekend</td>
+                                    <td>Sâmbătă</td>
+                                    <td>10:00 - 12:00</td>
+                                    <td>Fără pauză</td>
+                                    <td>13:00 - 16:00 (livrări)</td>
+                                </tr>
+                                <tr>
+                                    <td></td>
+                                    <td>Duminică</td>
+                                    <td>Închis</td>
+                                    <td>-</td>
+                                    <td>Închis</td>
+                                </tr>
+                            </tbody>
+
+                            <tfoot>
+                                <tr>
+                                    <td colspan="6">* În zilele de sărbătoare legală, programul poate fi modificat.
+                                        Anunțurile
+                                        se afișează pe site.*</td>
+                                </tr>
+                            </tfoot>
+
+                        </table>
+                    </div>
+
+                </section>
+
+                <section id="promotii">
+
+                    <h2>Promoții și oferte speciale</h2>
+
+                    <article>
+
+                        <h3>Ofertă de weekend</h3>
+
+                        <p><b>Magazinul online</b> „Esența Naturii” oferă <b>reduceri de <s>10%</s> <ins>15%</ins></b>
+                            la
+                            toate
+                            <b>fructele uscate și confiate</b> achiziționate în perioada 10-14 mai.
+                        </p>
+
+                        <p><strong>Ofertă limitată!</strong> Vă așteptăm să profitați de <b>prețuri</b> avantajoase la
+                            <b>fructe
+                                delicioase</b>. Este o <i lang="en">limited edition</i>.
+                        </p>
+
+                    </article>
+
+                    <article>
+
+                        <h3>Pachet cadou</h3>
+
+                        <p>Cumpărați un mix de <b>fructe deshidratate</b> și primiți gratuit un borcan cu miere
+                            naturală.
+                        </p>
+
+                        <p>Aceste produse sunt considerate <i lang="en">superfoods</i> datorită concentrației ridicate
+                            de
+                            nutrienți. <abbr title="Fructe Uscate">F.U.</abbr> sunt ideale pentru gustări rapide,
+                            oferind un
+                            <i>energy boost</i> natural.
+                        </p>
+
+                    </article>
+
+                </section>
+
+                <section id="intrebari_frecvente">
+
+                    <h2>Întrebări frecvente</h2>
+
+                    <details>
+
+                        <summary>Ce diferență este între fructele uscate și cele confiate?</summary>
+
+                        <p>Fructele uscate sunt obținute prin eliminarea apei din fructe proaspete, fără adaos de zahăr.
+                            Fructele confiate sunt fierte în sirop de zahăr, apoi uscate, rezultând o textură moale și
+                            un
+                            gust
+                            mult mai dulce.</p>
+
+                    </details>
+
+                    <details>
+
+                        <summary>Cum trebuie păstrate fructele după deschiderea pachetului?</summary>
+
+                        <p>Recomandăm păstrarea într-un recipient ermetic, într-un loc răcoros și uscat, ferit de lumina
+                            directă
+                            a soarelui. Astfel își păstrează prospețimea până la 6 luni.</p>
+
+                    </details>
+
+                    <details>
+
+                        <summary>Faceți livrări în toată țara?</summary>
+
+                        <p>Da, livrăm prin curier rapid în orice localitate din România. Costul transportului este
+                            calculat
+                            automat la finalizarea comenzii, în funcție de greutate și destinație.</p>
+
+                    </details>
+
+                    <details>
+
+                        <summary>Produsele voastre conțin zahăr adăugat?</summary>
+
+                        <p>Fructele uscate simple nu conțin zahăr adăugat. Fructele confiate, prin definiție, sunt
+                            preparate
+                            cu
+                            sirop de zahăr. Pe eticheta fiecărui produs veți găsi informații complete despre
+                            ingrediente.
+                        </p>
+
+                    </details>
+
+                </section>
+
+                <figure id="figura" class="figura-imagine">
+
+                    <picture>
+                        <source srcset="./resurse/imagini/selectie-de-fructe-uscate-si-confiate-mica.jpg"
+                            media="(max-width: 700px)">
+                        <source srcset="./resurse/imagini/selectie-de-fructe-uscate-si-confiate-medie.jpg"
+                            media="(max-width: 1200px)">
+                        <img src="./resurse/imagini/selectie-de-fructe-uscate-si-confiate-mare.jpg"
+                            alt="Selecție de fructe uscate și confiate" title="Fructe uscate delicioase și naturale">
+                    </picture>
+
+                    <figcaption>Selecție de fructe uscate și confiate din oferta noastră.</figcaption>
+
+                </figure>
+
+                <section id="linkuri_utile">
+
+                    <h2>Linkuri utile și resurse</h2>
+
+                    <ul>
+                        <li>
+                            <a href="https://www.medlife.ro/articole-medicale/fructe-uscate-beneficii-recomandari-contraindicatii"
+                                target="_blank" rel="noopener noreferrer">
+                                Articol despre beneficiile fructelor uscate
+                            </a>
+                        </li>
+
+                        <li>
+                            <a
+                                href="https://www.reteteonline.ro/retete-cu-fructe-uscate/deserturi-si-dulciuri/cu-fructe-confiate-si-uscate#reteta-mix-energizant">
+                                https://www.reteteonline.ro/retete-cu-fructe-uscate/<wbr>deserturi-si-dulciuri/<wbr>cu-fructe-confiate-si-uscate<wbr>#reteta-mix-energizant
+                            </a>
+                        </li>
+
+                        <li>
+                            <a href="./resurse/imagini/selectie-de-fructe-uscate-si-confiate-mare.jpg">
+                                <img src="./resurse/imagini/selectie-de-fructe-uscate-si-confiate-mica.jpg"
+                                    alt="Fructe uscate" width="100" height="67">
+                            </a> - Click pe imagine pentru a vedea varianta mare.
+                        </li>
+
+                        <li>
+                            <a href="./resurse/imagini/fructe-deshidratate-poza-de-descarcat.jpg"
+                                download="fructe-deshidratate-poza-descarcata.jpg">
+                                Descarcă o imagine cu fructe deshidratate.
+                            </a>
+                        </li>
+                    </ul>
+
+                </section>
+
+                <section id="videoclipuri_cu_beneficii_si_retete">
+
+                    <h2>Rețete video cu fructe uscate și confiate</h2>
+
+                    <div class="container-iframe">
+
+                        <div class="taburi-iframe">
+                            <a href="https://www.youtube.com/embed/pZBm_EsN0ao" target="iframe_video"
+                                class="tab-iframe">Beneficiile
+                                fructelor
+                                uscate</a>
+                            <a href="https://www.youtube.com/embed/y6otDvmogyc" target="iframe_video"
+                                class="tab-iframe">Rețetă pentru
+                                cirese
+                                confiate</a>
+                            <a href="https://www.youtube.com/embed/1BzV9y4tdrc" target="iframe_video"
+                                class="tab-iframe">Rețetă pentru
+                                Granola
+                                (cu fructe uscate)</a>
+                        </div>
+
+                        <div class="iframe-wrapper">
+                            <iframe width="560" height="315" src="https://www.youtube.com/embed/1BzV9y4tdrc"
+                                name="iframe_video" title="YouTube video player" frameborder="0"
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                            </iframe>
+                        </div>
+
+                    </div>
+
+                    <p>Click pe linkurile de mai sus pentru a schimba videoclipul din fereastră.</p>
+
+                </section>
+
+                <section id="acid_ascorbic_math_ml">
+
+                    <h2>Compoziția vitaminei C</h2>
+
+                    <math xmlns="http://www.w3.org/1998/Math/MathML">
+                        <mrow>
+                            <msub>
+                                <mi>C</mi>
+                                <mn>6</mn>
+                            </msub>
+                            <msub>
+                                <mi>H</mi>
+                                <mn>8</mn>
+                            </msub>
+                            <msub>
+                                <mi>O</mi>
+                                <mn>6</mn>
+                            </msub>
+                        </mrow>
+                    </math>
+
+                    <p>Formula acidului ascorbic (vitamina C) - prezentă în fructele noastre.</p>
+
+                </section>
+
+                <section id="brosura_pdf">
+
+                    <h2>Broșura noastră cu rețete (PDF)</h2>
+
+                    <embed src="./resurse/documente/brosura.pdf" type="application/pdf" width="600" height="400">
+
+                    <p>Dacă PDF-ul nu se afișează, poți <a href="./resurse/documente/brosura.pdf" download>descărca
+                            broșura</a>.
+                    </p>
+
+                </section>
+
+                <section id="harta_interactiva_a_produselor">
+
+                    <h2>Harta interactivă a produselor</h2>
+
+                    <p>Click pe zona dorită pentru a afla mai multe despre fiecare tip de fruct (în partea stângă a
+                        imaginii
+                        pentru fructe uscate,
+                        iar în partea dreaptă a imaginii pentru fructe confiate):</p>
+
+                    <img src="./resurse/imagini/selectie-de-fructe-uscate-si-confiate-mare.jpg"
+                        alt="Selecție de fructe uscate și confiate" usemap="#harta-fructe" width="600" height="400"
+                        title="Harta fructelor - click pe zone">
+
+                    <map name="harta-fructe">
+
+                        <area shape="rect" coords="0,0,300,400" href="https://ro.wikipedia.org/wiki/Fructe_uscate"
+                            target="_blank" alt="Fructe uscate" title="Fructe uscate - beneficii și informații">
+
+
+                        <area shape="rect" coords="300,0,600,400" href="https://ro.wikipedia.org/wiki/Fructe_confiate"
+                            target="_blank" alt="Fructe confiate" title="Fructe confiate - rețete și proprietăți">
+
+                    </map>
+
+                </section>
+
+                <section id="playlist_yt">
+
+                    <h2>Playlist de videoclipuri cu rețete</h2>
+
+                    <iframe width="560" height="315"
+                        src="https://www.youtube.com/embed/videoseries?list=PLoH7yJwvV9of9YHI_ZWKpLLyzXtn36_Mr&autoplay=1&loop=1"
+                        title="YouTube playlist" frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
+                    </iframe>
+                    <p>Playlistul se redă automat și se repetă după ultimul videoclip.</p>
+
+                </section>
 
             </div>
 
-            <p>Click pe linkurile de mai sus pentru a schimba videoclipul din fereastră.</p>
-
-        </section>
-
-        <section id="tabel_produse">
-
-            <h2>Oferta noastră de produse</h2>
-
-            <table>
-
-                <caption>Selecție de fructe uscate și confiate - prețuri și disponibilitate</caption>
-
-                <thead>
-                    <tr>
-                        <th>Produs</th>
-                        <th>Tip</th>
-                        <th>Cantitate</th>
-                        <th>Preț (lei)</th>
-                        <th>Stoc (kg)</th>
-                    </tr>
-                </thead>
-
-                <tbody>
-                    <tr>
-                        <td>Caise</td>
-                        <td>uscate</td>
-                        <td>500 g</td>
-                        <td>18</td>
-                        <td>25</td>
-                    </tr>
-                    <tr>
-                        <td>Curmale</td>
-                        <td>uscate</td>
-                        <td>500 g</td>
-                        <td>15</td>
-                        <td>30</td>
-                    </tr>
-                    <tr>
-                        <td>Smochine</td>
-                        <td>confiate</td>
-                        <td>400 g</td>
-                        <td>22</td>
-                        <td>12</td>
-                    </tr>
-                    <tr>
-                        <td>Prune</td>
-                        <td>confiate</td>
-                        <td>400 g</td>
-                        <td>14</td>
-                        <td>20</td>
-                    </tr>
-                    <tr>
-                        <td>Felii de mare</td>
-                        <td>deshidratate</td>
-                        <td>400 g</td>
-                        <td>16</td>
-                        <td>10</td>
-                    </tr>
-                    <tr>
-                        <td>Mix energizant</td>
-                        <td>mix</td>
-                        <td>400 g</td>
-                        <td>28</td>
-                        <td>8</td>
-                    </tr>
-                </tbody>
-
-                <tfoot>
-                    <tr>
-                        <td colspan="5">*Prețurile promoționale sunt valabile până la sfârșitul lunii*</td>
-                    </tr>
-                </tfoot>
-
-            </table>
-
-        </section>
-
-        <section id="intrebari_frecvente">
-
-            <h2>Întrebări frecvente</h2>
-
-            <details>
-
-                <summary>Ce diferență este între fructele uscate și cele confiate?</summary>
-
-                <p>Fructele uscate sunt obținute prin eliminarea apei din fructe proaspete, fără adaos de zahăr.
-                    Fructele confiate sunt fierte în sirop de zahăr, apoi uscate, rezultând o textură moale și un gust
-                    mult mai dulce.</p>
-
-            </details>
-
-            <details>
-
-                <summary>Cum trebuie păstrate fructele după deschiderea pachetului?</summary>
-
-                <p>Recomandăm păstrarea într-un recipient ermetic, într-un loc răcoros și uscat, ferit de lumina directă
-                    a soarelui. Astfel își păstrează prospețimea până la 6 luni.</p>
-
-            </details>
-
-            <details>
-
-                <summary>Faceți livrări în toată țara?</summary>
-
-                <p>Da, livrăm prin curier rapid în orice localitate din România. Costul transportului este calculat
-                    automat la finalizarea comenzii, în funcție de greutate și destinație.</p>
-
-            </details>
-
-            <details>
-
-                <summary>Produsele voastre conțin zahăr adăugat?</summary>
-
-                <p>Fructele uscate simple nu conțin zahăr adăugat. Fructele confiate, prin definiție, sunt preparate cu
-                    sirop de zahăr. Pe eticheta fiecărui produs veți găsi informații complete despre ingrediente.</p>
-
-            </details>
-
-        </section>
-
-        <section id="indicatori">
-
-            <h2>Indicatori relevanți</h2>
-
-            <p>
-                Stoc caise uscate:
-                <meter value="8" min="0" max="50" low="15" high="35" optimum="40">
-                    8 kg (stoc scăzut)
-                </meter>
-            </p>
-
-            <p>
-                Satisfacția clienților:
-                <meter value="9.2" min="0" max="10" low="4" high="8" optimum="10">
-                    9.2/10 (foarte mulțumiți)
-                </meter>
-            </p>
-
-        </section>
-
-        <section id="acid_ascorbic_math_ml">
-
-            <h2>Compoziția vitaminei C</h2>
-
-            <math xmlns="http://www.w3.org/1998/Math/MathML">
-                <mrow>
-                    <msub>
-                        <mi>C</mi>
-                        <mn>6</mn>
-                    </msub>
-                    <msub>
-                        <mi>H</mi>
-                        <mn>8</mn>
-                    </msub>
-                    <msub>
-                        <mi>O</mi>
-                        <mn>6</mn>
-                    </msub>
-                </mrow>
-            </math>
-
-            <p>Formula acidului ascorbic (vitamina C) - prezentă în fructele noastre.</p>
-
-        </section>
-
-        <section id="brosura_pdf">
-
-            <h2>Broșura noastră cu rețete (PDF)</h2>
-
-            <embed src="./resurse/documente/brosura.pdf" type="application/pdf" width="600" height="400">
-
-            <p>Dacă PDF-ul nu se afișează, poți <a href="./resurse/documente/brosura.pdf" download>descărca broșura</a>.
-            </p>
-
-        </section>
-
-        <section id="harta_interactiva_a_produselor">
-
-            <h2>Harta interactivă a produselor</h2>
-
-            <p>Click pe zona dorită pentru a afla mai multe despre fiecare tip de fruct (în partea stângă a imaginii pentru fructe uscate,
-                iar în partea dreaptă a imaginii pentru fructe confiate):</p>
-
-            <img src="./resurse/imagini/selectie-de-fructe-uscate-si-confiate-mare.jpg"
-                alt="Selecție de fructe uscate și confiate" usemap="#harta-fructe" width="600" height="400"
-                title="Harta fructelor - click pe zone">
-
-            <map name="harta-fructe">
-                
-                <area shape="rect" coords="0,0,300,400" href="https://ro.wikipedia.org/wiki/Fructe_uscate"
-                    target="_blank" alt="Fructe uscate" title="Fructe uscate - beneficii și informații">
-
-                
-                <area shape="rect" coords="300,0,600,400" href="https://ro.wikipedia.org/wiki/Fructe_confiate"
-                    target="_blank" alt="Fructe confiate" title="Fructe confiate - rețete și proprietăți">
-
-            </map>
-
-        </section>
-
-        <section id="playlist_yt">
-
-            <h2>Playlist de videoclipuri cu rețete</h2>
-
-            <iframe width="560" height="315"
-                src="https://www.youtube.com/embed/videoseries?list=PLoH7yJwvV9of9YHI_ZWKpLLyzXtn36_Mr&autoplay=1&loop=1"
-                title="YouTube playlist" frameborder="0"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
-            </iframe>
-            <p>Playlistul se redă automat și se repetă după ultimul videoclip.</p>
-
-        </section>
+        </div>
 
     </main>
 
 
     <footer>
 
-        <p><a href="#" title="Mergi sus">Înapoi la începutul paginii</a></p>
+        <p>
+            <a href="#" id="link-top" title="Înapoi la începutul paginii">&#5123;</a>
+        </p>
 
-        <address>
+        <address id="contact">
 
             <p>Telefon: <a href="tel:+407123456789">+40 712 345 6789</a></p>
             <p>Adresă: Strada Zen, nr. 08, <br> București, sector 1, România <br>
@@ -484,6 +730,7 @@
         </iframe>
 
     </footer>
+
 
 
 </body>
