@@ -1,0 +1,152 @@
+$latime-buton: 140px;
+$inaltime-buton: 40px;
+$durata-tranzitie: 0.7s;
+$durata-submeniu: 0.5s;
+
+%item-meniu {
+    cursor: pointer;
+    width: $latime-buton;
+    height: $inaltime-buton;
+    background-color: var(--culoare-fundal);
+    border: 1px solid var(--culoare-contur);
+    color: black;
+    text-align: center;
+    line-height: $inaltime-buton;
+    position: relative;
+    transition: all $durata-tranzitie ease;
+    font-size: 1.2rem;
+}
+
+%link-meniu {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+nav {
+    background-color: var(--culoare-contur);
+
+    #hamburger_icon_meniu,
+    #ch-meniu {
+        display: none;
+    }
+
+    ul.meniu {
+        display: flex;
+        list-style-type: none;
+        padding: 0;
+        margin: 0;
+
+        li {
+            @extend %item-meniu;
+
+            &:hover {
+                background-color: var(--culoare-contur);
+                color: white;
+
+                a {
+                    text-shadow: 0 0 0 var(--culoare-text);
+                    transition: text-shadow $durata-tranzitie ease;
+                }
+            }
+
+            a {
+                @extend %link-meniu;
+                text-shadow: 0 -2em 0 var(--culoare-text);
+            }
+
+            ul {
+                display: none;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                z-index: 100;
+                background-color: var(--culoare-fundal);
+                border: 1px solid var(--culoare-contur);
+                min-width: $latime-buton;
+                padding: 0;
+                margin: 0;
+                list-style: none;
+                transform-origin: top;
+                animation: animatie_submeniu $durata-submeniu linear forwards;
+
+                li {
+                    width: 100%;
+                    background-color: var(--culoare-fundal);
+                    border-bottom: 1px solid var(--culoare-contur);
+                    transition: background-color $durata-tranzitie linear;
+                    font-size: 1.2rem;
+
+                    &:last-child {
+                        border-bottom: none;
+                    }
+
+                    &:hover {
+                        background-color: var(--culoare-contur);
+
+                        a .text-icon::after {
+                            opacity: 1;
+                        }
+                    }
+
+                    a {
+                        text-decoration: none;
+                        color: inherit;
+                        display: block;
+                        width: 100%;
+                        height: 100%;
+                        overflow: visible;
+
+                        .text-icon {
+                            position: relative;
+                            display: inline-block;
+                            line-height: normal;
+
+                            &::after {
+                                content: '';
+                                position: absolute;
+                                bottom: 0;
+                                left: 0;
+                                width: 100%;
+                                height: 2px;
+                                background-color: currentColor;
+                                opacity: 0;
+                                transition: opacity $durata-tranzitie ease;
+                            }
+                        }
+
+                        .imagine-icon {
+                            display: inline-block;
+                        }
+                    }
+                }
+            }
+
+            &:hover>ul {
+                display: block;
+            }
+        }
+
+        .text-icon,
+        .imagine-icon {
+            display: inline-block;
+        }
+    }
+
+
+
+    @keyframes animatie_submeniu {
+        0% {
+            opacity: 0;
+            transform: scaleY(0);
+        }
+
+        100% {
+            opacity: 1;
+            transform: scaleY(1);
+        }
+    }
+}

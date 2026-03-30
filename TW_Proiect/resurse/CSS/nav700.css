@@ -1,0 +1,62 @@
+nav #hamburger_icon_meniu {
+    cursor: pointer;
+    display: block;
+    position: relative;
+    z-index: 1001;
+}
+
+nav #hamburger_icon_meniu > img {
+    height: 3em;
+    width: auto;
+}
+
+
+
+nav #ch-meniu {
+    display: none;
+}
+
+
+
+nav #ch-meniu:checked + ul.meniu {
+    display: flex;
+    position: absolute;
+    width: 100%;
+}
+
+
+
+nav ul.meniu {
+    display: none;
+    width: 100%;
+    z-index: 1000;
+    flex-direction: column;
+}
+
+
+
+nav ul.meniu li {
+    width: 100%;
+}
+
+
+
+nav ul.meniu ul {
+    position: static;
+    width: 100%;
+}
+
+
+
+nav ul.meniu ul li a .text-icon {
+    display: inline-block;
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.7s ease;
+}
+
+
+
+nav ul.meniu > li:hover > ul li a .text-icon {
+    transform: scaleX(1);
+}

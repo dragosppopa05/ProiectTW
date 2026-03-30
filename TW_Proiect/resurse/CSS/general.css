@@ -128,6 +128,12 @@ main {
 
 
 
+iframe {
+    border: none;
+}
+
+
+
 .container-iframe {
     display: flex;
     flex-direction: column;
@@ -139,6 +145,9 @@ main {
 
 
 .taburi-iframe {
+    width: 50%;
+    margin-left: auto;
+    margin-right: auto;
     display: flex;
     flex-direction: row;
     gap: 5px;
@@ -216,6 +225,7 @@ main {
     border: 1px solid;
     padding: 8px;
     text-align: center;
+    border-color: var(--culoare-contur);
 }
 
 
@@ -230,13 +240,6 @@ main {
 #tabel_produse tbody tr:nth-child(even) td,
 #tabel_produse tbody tr:nth-child(even) th {
     border-bottom-color: var(--culoare-detalii);
-}
-
-
-
-#tabel_produse td,
-#tabel_produse th {
-    border-color: var(--culoare-contur);
 }
 
 
@@ -281,6 +284,7 @@ main {
     border: 1px solid;
     padding: 8px;
     text-align: center;
+    border-color: var(--culoare-contur);
 }
 
 
@@ -299,21 +303,14 @@ main {
 
 
 
-#tabel_orar td,
-#tabel_orar th {
-    border-color: var(--culoare-contur);
-}
-
-
-
-#tabel_orar tbody tr {
+#tabel_orar .highlight-cell {
     transition: outline 0.5s ease;
     outline: 0 solid transparent;
 }
 
 
 
-#tabel_orar tbody tr:hover {
+#tabel_orar tr:hover .highlight-cell {
     outline: 5px solid rgba(var(--culoare-contur-rgb), 0.7);
 }
 
@@ -369,6 +366,16 @@ main {
     color: var(--culoare-detalii);
     font-weight: normal;
     vertical-align: sub;
+}
+
+
+
+.print-banner {
+    display: none;
+}
+
+.footer-banner {
+    display: none;
 }
 
 
