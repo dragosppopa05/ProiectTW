@@ -1,0 +1,47 @@
+{
+  "name": "esenta_naturii",
+  "version": "1.0.0",
+  "description": "magazain online de fructe uscate si confiate",
+  "keywords": [
+    "magazin",
+    "online",
+    "preț",
+    "fructe",
+    "uscate",
+    "confiate",
+    "deshidratate",
+    "delicioase",
+    "magazin",
+    "online",
+    "fructe",
+    "uscate",
+    "și",
+    "confiate",
+    "fructe",
+    "deshidratate",
+    "fructe",
+    "delicioase"
+  ],
+  "homepage": "https://github.com/dragosppopa05/ProiectTW#readme",
+  "bugs": {
+    "url": "https://github.com/dragosppopa05/ProiectTW/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/dragosppopa05/ProiectTW.git"
+  },
+  "license": "ISC",
+  "author": "Dragoș Popa",
+  "type": "commonjs",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "dependencies": {
+    "bootstrap": "^5.3.8",
+    "ejs": "^5.0.1",
+    "express": "^5.2.1",
+    "sass": "^1.99.0",
+    "sharp": "^0.34.5"
+  }
+}

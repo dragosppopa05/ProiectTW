@@ -1,0 +1,166 @@
+header {
+    position: relative;
+}
+
+header .print-banner {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 50%;
+    border: 3px double black;
+    padding: 8px;
+    text-align: center;
+    background: white;
+    font-size: 1rem;
+    z-index: 1000;
+    display: block;
+}
+
+
+
+img,
+video,
+iframe,
+embed,
+picture,
+figure,
+figcaption,
+.iframe-wrapper,
+.taburi-iframe,
+#playlist_yt,
+#harta_interactiva_a_produselor,
+#videoclipuri_cu_beneficii_si_retete,
+#brosura_pdf,
+#acid_ascorbic_math_ml {
+    display: none !important;
+}
+
+#link-top,
+p:has(#link-top) {
+    display: none !important;
+}
+
+
+
+#grid-pagina {
+    display: block !important;
+}
+
+
+
+a {
+    text-decoration: none !important;
+    color: black !important;
+}
+
+
+
+h1 {
+    text-align: center;
+    page-break-after: avoid;
+}
+
+nav ul.meniu,
+nav ul.meniu li,
+nav ul.meniu ul,
+nav ul.meniu ul li,
+nav ul.meniu a,
+nav ul.meniu ul a {
+    all: initial !important;
+    display: block !important;
+    position: static !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: none !important;
+    float: none !important;
+    clear: both !important;
+    height: auto !important;
+    width: auto !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    animation: none !important;
+    text-shadow: none !important;
+    overflow: visible !important;
+    text-decoration: none !important;
+    color: black !important;
+    list-style-type: none !important;
+}
+
+nav ul.meniu {
+    padding-left: 0 !important;
+}
+
+nav ul.meniu li {
+    margin-bottom: 5px !important;
+}
+
+nav ul.meniu ul {
+    padding-left: 20px !important;
+    list-style-type: circle !important;
+}
+
+nav ul.meniu ul li {
+    margin-bottom: 5px !important;
+}
+
+html body nav ul.meniu li {
+    border: 1px solid #D98C4A !important;
+    background-color: #FCE5C1 !important;
+    padding: 8px !important;
+    border-radius: 5px !important;
+}
+
+html body nav ul.meniu ul li {
+    border: 1px solid #D98C4A !important;
+    background-color: #FCE5C1 !important;
+    padding: 8px !important;
+    border-radius: 5px !important;
+}
+
+html body nav ul.meniu li a {
+    display: block !important;
+    text-decoration: none !important;
+    color: black !important;
+}
+
+nav {
+    page-break-after: always;
+}
+
+footer {
+    page-break-before: always;
+}
+
+
+
+body::after {
+    content: "Popa\A Dragoș";
+    white-space: pre-wrap;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    height: 10%;
+    text-align: center;
+    font-size: 2em;
+    font-weight: bold;
+    color: rgba(0, 0, 0, 0.3);
+    pointer-events: none;
+    z-index: 9999;
+    line-height: 1.5;
+}
+
+
+
+@page :left {
+    margin-left: 2cm;
+    margin-right: 1cm;
+}
+
+@page :right {
+    margin-left: 1cm;
+    margin-right: 2cm;
+}

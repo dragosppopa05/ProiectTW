@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+
+
+
+<html lang="ro">
+
+
+
+<head>
+
+
+    <title>Magazin online de fructe uscate și confiate</title>
+
+    <meta name="keywords" content="magazin, online, preț, fructe, uscate, confiate, deshidratate, delicioase, magazin online, fructe
+                                   uscate și confiate, fructe deshidratate, fructe delicioase" />
+    <meta name="description" content="Magazinul online „Esența Naturii” oferă o gamă variată de fructe uscate, confiate și mixuri
+                                      energizante, cu prețuri atractive, promovând un stil de viață sănătos. Descoperă produsele noastre
+                                      naturale și delicioase!" />
+
+    <%- include('../fragmente/head.ejs') %>
+
+
+</head>
+
+
+<body>
+
+
+    <%- include("../fragmente/header.ejs"); %>
+
+        <main>
+
+            <div id="err-coloane">
+
+                <div id="err-imag">
+                    <img src="<%- locals.imagine %>" />
+                </div>
+
+                <section>
+                    <h2><%- locals.titlu %></h2>
+                    <p><%- locals.text %></p>
+                </section>
+
+            </div>
+
+        </main>
+
+        <%- include("../fragmente/footer.ejs"); %>
+
+
+</body>
+
+
+
+</html>

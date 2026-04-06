@@ -1,0 +1,52 @@
+{
+    "cale_baza": "/resurse/imagini/erori",
+    "eroare_default": {
+        "titlu": "Eroare!",
+        "text": "A apărut o eroare.",
+        "imagine": "interzis.png"
+    },
+    "info_erori": [
+        {
+            "identificator": 1,
+            "status": false,
+            "titlu": "Eroarea 1 (site în lucru)",
+            "text": "Site-ul este în mentenanță.",
+            "imagine": "interzis.png"
+        },
+        {
+            "identificator": 2,
+            "status": false,
+            "titlu": "Eroarea 2 (eroare pentru baza de date)",
+            "text": "Reveniți mai târziu.",
+            "imagine": "interzis.png"
+        },
+        {
+            "identificator": 3,
+            "status": false,
+            "titlu": "Eroarea 3 (eroare pentru date)",
+            "text": "Datele au fost introduse greșit.",
+            "imagine": "interzis.png"
+        },
+        {
+            "identificator": 400,
+            "status": true,
+            "titlu": "Eroarea 400 (bad request)",
+            "text": "Cerere greșită.",
+            "imagine": "interzis.png"
+        },
+        {
+            "identificator": 403,
+            "status": true,
+            "titlu": "Eroarea 403",
+            "text": "Accesul la pagină este interzis.",
+            "imagine": "interzis.png"
+        },
+        {
+            "identificator": 404,
+            "status": true,
+            "titlu": "Eroarea 404",
+            "text": "Pagina nu a fost gasită.",
+            "imagine": "lupa.png"
+        }
+    ]
+}
