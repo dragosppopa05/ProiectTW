@@ -1,0 +1,791 @@
+html {
+    font-size: 16px;
+    transition: font-size 0.3s ease;
+}
+
+
+
+body {
+    --culoare-fundal: #FCE5C1;
+    --culoare-fundal-rgb: 252, 229, 193;
+    --culoare-contur: #D98C4A;
+    --culoare-contur-rgb: 217, 140, 74;
+    --culoare-text: #3A2819;
+    --culoare-text-rgb: 58, 40, 25;
+    --culoare-hover: #6CD421;
+    --culoare-hover-rgb: 108, 212, 33;
+    --culoare-detalii: #5F7B4A;
+    --culoare-detalii-rgb: 95, 123, 74;
+    --culoare-link-vizitat: #2B5E3A;
+    --culoare-link-vizitat-rgb: 43, 94, 26;
+
+    color: var(--culoare-text);
+    --margine-pagina: 120px;
+}
+
+
+
+html,
+body {
+    background-color: var(--culoare-fundal) !important;
+}
+
+
+
+main {
+    margin-left: var(--margine-pagina) !important;
+    margin-right: var(--margine-pagina) !important;
+}
+
+
+
+#bine_ati_venit {
+    grid-area: prezentare;
+}
+
+#produse {
+    grid-area: tabel;
+}
+
+#calendar_evenimente {
+    grid-area: calendar;
+}
+
+#anunturi {
+    grid-area: anunturi;
+}
+
+#utilizatori_online {
+    grid-area: utilizatori;
+}
+
+#statistici {
+    grid-area: statistici;
+}
+
+#server {
+    grid-area: server;
+}
+
+#diverse {
+    grid-area: diverse;
+}
+
+
+
+#grid-pagina {
+    display: grid;
+    gap: 20px;
+    grid-template-columns: repeat(4, 2fr);
+    grid-template-areas:
+        "prezentare prezentare prezentare prezentare"
+        "tabel tabel anunturi anunturi"
+        "utilizatori statistici diverse diverse"
+        "utilizatori statistici diverse diverse"
+        "calendar server diverse diverse";
+    position: relative;
+    z-index: 1;
+
+    >* {
+        border: 1px solid var(--culoare-contur);
+        box-shadow: 0 0 5px var(--culoare-contur);
+        padding: 15px;
+        background-color: var(--culoare-fundal);
+        color: var(--culoare-text);
+    }
+
+    img,
+    picture,
+    figure {
+        max-width: 100%;
+        min-width: 50%;
+        height: auto;
+    }
+
+    .figura-imagine {
+        width: 100%;
+
+        img {
+            width: 100%;
+            height: auto;
+        }
+    }
+
+    embed,
+    iframe {
+        max-width: 100%;
+        height: auto;
+    }
+}
+
+
+
+#brosura_pdf embed {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 600 / 400;
+}
+
+
+
+.fleur-de-leah-regular {
+    font-family: "Fleur De Leah", cursive;
+    font-weight: 400;
+    font-style: normal;
+}
+
+
+
+iframe {
+    border: none;
+}
+
+
+
+.container-iframe {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    margin: 20px 0;
+    max-width: 100%;
+}
+
+
+
+.taburi-iframe {
+    width: 50%;
+    margin-left: auto;
+    margin-right: auto;
+    display: flex;
+    flex-direction: row;
+    gap: 5px;
+    border-bottom: 1px solid var(--culoare-contur);
+    margin-bottom: -1px;
+    padding-left: 0;
+    list-style: none;
+}
+
+
+
+.tab-iframe {
+    display: inline-block;
+    padding: 10px;
+    background-color: var(--culoare-fundal);
+    border: 2px solid var(--culoare-contur);
+    border-bottom: 0 solid var(--culoare-contur);
+    border-radius: 5px 5px 0 0;
+    color: var(--culoare-text);
+    text-decoration: none;
+    transition: all 0.2s linear;
+    font-size: 1rem;
+
+    &:hover {
+        background-color: var(--culoare-contur);
+        color: white;
+    }
+}
+
+
+
+.iframe-wrapper {
+    border: 4px solid var(--culoare-contur);
+    border-radius: 0 0 5px 5px;
+    background-color: white;
+    padding: 10px;
+
+    iframe {
+        max-width: 100%;
+        display: block;
+        margin: 0 auto;
+    }
+}
+
+
+
+.container-tabel-produse {
+    overflow-x: auto;
+}
+
+
+
+#tabel_produse {
+    width: 100%;
+    border-collapse: collapse;
+    border: 5px inset var(--culoare-contur);
+
+    caption {
+        caption-side: bottom;
+        margin-top: 10px;
+        font-style: italic;
+    }
+
+    td,
+    th {
+        border: 1px solid;
+        padding: 8px;
+        text-align: center;
+        border-color: var(--culoare-contur);
+    }
+
+    tbody {
+
+        tr:nth-child(odd) td,
+        tr:nth-child(odd) th {
+            border-bottom-color: var(--culoare-contur);
+        }
+
+        tr:nth-child(even) td,
+        tr:nth-child(even) th {
+            border-bottom-color: var(--culoare-detalii);
+        }
+
+        tr {
+            transition: outline 0.5s ease;
+            outline: 0 solid transparent;
+
+            &:hover {
+                outline: 5px solid rgba(var(--culoare-contur-rgb), 0.7);
+            }
+        }
+    }
+}
+
+
+
+.container-tabel-orar {
+    overflow-x: auto;
+}
+
+
+
+#tabel_orar {
+    width: 100%;
+    border-collapse: collapse;
+    border: 5px inset var(--culoare-contur);
+
+    caption {
+        caption-side: bottom;
+        margin-top: 10px;
+        font-style: italic;
+    }
+
+    td,
+    th {
+        border: 1px solid;
+        padding: 8px;
+        text-align: center;
+        border-color: var(--culoare-contur);
+    }
+
+    tbody {
+
+        tr:nth-child(odd) td,
+        tr:nth-child(odd) th {
+            border-bottom-color: var(--culoare-contur);
+        }
+
+        tr:nth-child(even) td,
+        tr:nth-child(even) th {
+            border-bottom-color: var(--culoare-detalii);
+        }
+    }
+
+    .highlight-cell {
+        transition: outline 0.5s ease;
+        outline: 0 solid transparent;
+    }
+
+    tr:hover .highlight-cell {
+        outline: 5px solid rgba(var(--culoare-contur-rgb), 0.7);
+    }
+}
+
+
+
+#link-top {
+    position: fixed;
+    bottom: 0.3em;
+    left: 0.3em;
+    width: 3rem;
+    height: 3rem;
+    background-color: var(--culoare-contur);
+    border-radius: 50%;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+    line-height: 3rem;
+    text-align: center;
+    text-decoration: none;
+    font-size: 2rem;
+    color: white;
+    opacity: 0.5;
+    transition: opacity 0.5s ease, background-color 0.5s ease;
+
+    &:hover {
+        opacity: 1;
+        background-color: var(--culoare-detalii);
+        color: white;
+    }
+}
+
+
+
+#acid_ascorbic_math_ml {
+    math {
+        display: inline-block;
+        font-size: 1.8rem;
+        margin: 1rem 0;
+    }
+
+    mi {
+        font-weight: bold;
+        font-size: 2rem;
+        color: var(--culoare-contur);
+        font-style: normal;
+    }
+
+    mn {
+        font-size: 1rem;
+        color: var(--culoare-detalii);
+        font-weight: normal;
+        vertical-align: sub;
+    }
+}
+
+
+
+
+
+.print-banner {
+    display: none;
+}
+
+
+
+.footer-banner {
+    display: none;
+}
+
+
+
+
+
+#err-continut {
+    text-align: center;
+}
+
+
+
+#err-imag img {
+    max-width: 100%;
+    height: auto;
+    max-height: 300px;
+    width: auto;
+    display: inline-block;
+}
+
+
+
+
+
+.pagina-despre {
+    border: 1px solid var(--culoare-contur);
+    box-shadow: 0 0 5px var(--culoare-contur);
+    padding: 20px;
+    background-color: var(--culoare-fundal);
+    color: var(--culoare-text);
+    border-radius: 8px;
+    margin: 20px 0;
+
+    article {
+        max-width: 900px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    h2 {
+        color: var(--culoare-contur);
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+    }
+
+    h3 {
+        color: var(--culoare-detalii);
+        margin-top: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    p {
+        margin-bottom: 1rem;
+    }
+
+    ul {
+        list-style: disc;
+        margin-left: 2rem;
+        margin-bottom: 1rem;
+    }
+
+    li {
+        margin-bottom: 0.5rem;
+    }
+
+    figure {
+        margin: 2rem 0;
+        text-align: center;
+    }
+
+    .imagine-centrata {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.15);
+    }
+
+    figcaption {
+        font-style: italic;
+        margin-top: 0.5rem;
+        color: var(--culoare-detalii);
+    }
+}
+
+
+
+
+
+.video-responsive {
+    width: 100%;
+    max-width: 800px;
+    min-width: 280px;
+    display: block;
+    margin: 20px auto;
+    border-radius: 12px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.2);
+}
+
+
+
+video::cue {
+    background: linear-gradient(135deg, var(--culoare-detalii), var(--culoare-contur));
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    font-size: 1.2rem;
+    font-weight: bold;
+    line-height: 1.4;
+    white-space: pre-line;
+}
+
+
+
+
+
+a {
+    &:visited {
+        color: var(--culoare-link-vizitat);
+    }
+
+    &[href^="http"]::before {
+        content: "⮳";
+        display: inline-block;
+        font-size: 1.5em;
+        margin-right: 0.2em;
+        transition: color 0.3s ease;
+    }
+
+    &[href^="http"]:hover::before {
+        color: var(--culoare-hover);
+    }
+}
+
+
+
+main a {
+    background-image: radial-gradient(ellipse, var(--culoare-contur) 0%, var(--culoare-contur) 40%, transparent 80%, transparent 100%);
+    background-position: center;
+    background-size: 0% 0%;
+    background-repeat: no-repeat;
+    transition: background-size 1s ease;
+    display: inline-block;
+    padding: 0 0.2rem;
+    border-radius: 4px;
+
+    &:hover {
+        background-size: 100% 100%;
+    }
+
+    &:active {
+        outline: 2px solid var(--culoare-detalii);
+        background-size: 0% 0%;
+    }
+}
+
+
+
+
+
+.custom-hr {
+    position: relative;
+    height: 14px;
+    background-color: transparent;
+    box-shadow: 
+        0 0 12px rgba(0, 0, 0, 0.5),
+        0 0 10px var(--culoare-detalii),
+        inset 0 0 6px rgba(0, 0, 0, 0.3);
+    background-image: 
+        radial-gradient(circle, white 55%, transparent 65%),
+        linear-gradient(to bottom, var(--culoare-detalii), var(--culoare-detalii));
+    background-size: 14px 14px, 100% 14px;
+    background-repeat: round, no-repeat;
+    border: none;
+    border-radius: 7px;
+    margin: 2rem 0;
+    overflow: visible;
+
+    &::before {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 44px;
+        height: 44px;
+        background-color: var(--culoare-fundal);
+        mask-image: url('/resurse/imagini/frunza.png');
+        mask-size: contain;
+        mask-repeat: no-repeat;
+        mask-position: center;
+        -webkit-mask-image: url('/resurse/imagini/frunza.png');
+        -webkit-mask-size: contain;
+        -webkit-mask-repeat: no-repeat;
+        -webkit-mask-position: center;
+        z-index: 1;
+    }
+
+    &::after {
+        content: '';
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        transform: translate(-50%, -50%);
+        width: 44px;
+        height: 44px;
+        background: url('/resurse/imagini/frunza.png') center/contain no-repeat;
+        z-index: 2;
+    }
+}
+
+
+
+
+
+.duotone-container {
+    display: flex;
+    justify-content: center;
+    margin: 2rem 0;
+}
+
+
+
+.duotone {
+    position: relative;
+    width: 500px;
+    height: 500px;
+    background-image: url('/resurse/imagini/selectie-de-fructe-uscate-si-confiate-mare.jpg');
+    background-size: cover;
+    background-position: center;
+    filter: brightness(150%) grayscale(0%);
+    transition: filter 2s ease;
+
+    &:hover {
+        filter: brightness(100%) grayscale(100%);
+    }
+
+    &::before,
+    &::after {
+        content: '';
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        transition: opacity 2s ease;
+        opacity: 0.4;
+    }
+
+    &::before {
+        background-color: var(--culoare-detalii);
+        mix-blend-mode: lighten;
+    }
+
+    &::after {
+        background-color: var(--culoare-contur);
+        mix-blend-mode: darken;
+    }
+
+    &:hover::before,
+    &:hover::after {
+        opacity: 0;
+    }
+}
+
+
+
+
+
+.reflexie {
+    position: relative;
+    display: inline-block;
+    transition: color 2s ease;
+    cursor: default;
+
+    &::after {
+        content: attr(data-text);
+        position: absolute;
+        left: calc(100% + 15px);
+        top: 0;
+        white-space: nowrap;
+        transform: scaleX(-1);
+        opacity: 0.5;
+        transition: color 2s ease, opacity 2s ease;
+        color: inherit;
+    }
+
+    &:hover {
+        color: var(--culoare-hover);
+    }
+
+    &:hover::after {
+        color: var(--culoare-hover);
+        opacity: 0.8;
+    }
+}
+
+
+
+
+
+#galerie-statica {
+    width: 100%;
+    margin: 2rem 0;
+
+    h2 {
+        text-align: center;
+        margin-bottom: 1.5rem;
+        color: var(--culoare-detalii);
+    }
+}
+
+
+
+#grid-galerie {
+    display: grid;
+    gap: 10px;
+    counter-reset: index-imagini;
+    grid-template-columns: repeat(3, 1fr);
+}
+
+
+
+.figura-galerie {
+    position: relative;
+    overflow: hidden;
+    border-radius: 0;
+    transition: all 0.125s ease; // o optime de secundă
+    transform-origin: top center;
+
+    &:hover {
+        transform: scale(1.4);
+        opacity: 0.5;
+        border-radius: 15px;
+    }
+
+    img {
+        width: 100%;
+        height: auto;
+        display: block;
+    }
+
+    figcaption {
+        counter-increment: index-imagini;
+        &::before {
+            content: counter(index-imagini, lower-roman) ". ";
+        }
+        text-align: center;
+        padding: 0.5rem;
+        background-color: rgba(0, 0, 0, 0.5);
+        color: white;
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 100%;
+    }
+}
+
+
+
+.atribuire {
+    font-size: 0.8em;
+    font-style: italic;
+}
+
+
+
+
+
+@media screen and (max-width: 1200px) {
+    html {
+        font-size: 14px;
+    }
+
+    body {
+        --margine-pagina: 80px;
+    }
+
+    #grid-pagina {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-areas:
+            "prezentare prezentare"
+            "tabel tabel"
+            "calendar anunturi"
+            "utilizatori statistici"
+            "server diverse";
+        gap: 15px;
+    }
+
+    #grid-galerie {
+        grid-template-columns: repeat(2, 1fr) !important;
+        grid-template-areas: none !important;
+        .figura-galerie {
+            grid-area: auto !important;
+        }
+    }
+}
+
+
+
+@media screen and (max-width: 700px) {
+    html {
+        font-size: 10px;
+    }
+
+    body {
+        --margine-pagina: 50px;
+    }
+
+    #grid-pagina {
+        display: block;
+        gap: 10px;
+    }
+
+    #grid-galerie {
+        grid-template-columns: 1fr !important;
+        .figura-galerie {
+            grid-area: auto !important;
+        }
+    }
+    
+    * {
+        animation: none;
+        transition: none;
+    }
+}

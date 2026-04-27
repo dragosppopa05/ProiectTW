@@ -1,0 +1,39 @@
+$primary: #2B5E3A;
+$secondary: #FCE5C1;
+$success: #6CD421;
+$danger: #D98C4A;
+$warning: #FCE5C1;
+$info: #5F7B4A;
+$light: #FCE5C1;
+$dark: #3A2819;
+
+$body-color: #3A2819;
+$link-color: #2B5E3A;
+$link-hover-color: #6CD421;
+
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 800px,
+  lg: 1000px,
+  xl: 1300px,
+  xxl: 1600px
+);
+
+$border-radius: 0.5rem;
+$border-radius-lg: 0.7rem;
+$border-radius-sm: 0.3rem;
+
+$h1-font-size: 2.5rem;
+$h2-font-size: 2rem;
+$h3-font-size: 1.75rem;
+$h4-font-size: 1.5rem;
+$h5-font-size: 1.25rem;
+$h6-font-size: 1rem;
+
+$font-family-base: 'Times New Roman', Times, serif;
+
+$spacer: 1rem;
+$enable-shadows: true;
+
+@import '../../node_modules/bootstrap/scss/bootstrap';

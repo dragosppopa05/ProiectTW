@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+
+<html lang="ro">
+
+
+
+<head>
+
+
+    <title>Galerie statică - Esența Naturii</title>
+
+    <meta name="keywords" content="galerie, fructe, uscate, confiate">
+    <meta name="description" content="Galerie statică cu fructe uscate și confiate.">
+
+    <%- include('../fragmente/head.ejs') %>
+
+
+</head>
+
+
+<body>
+
+
+    <%- include('../fragmente/header.ejs') %>
+    <main>
+        <%- include('../fragmente/galerie', { imagini: imagini, gridAreas: gridAreas }) %>
+    </main>
+    <%- include('../fragmente/footer.ejs') %>
+
+
+</body>
+
+
+
+</html>

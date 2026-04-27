@@ -1,0 +1,109 @@
+{
+    "cale_galerie": "resurse/imagini/galerie",
+    "imagini": [
+        {
+            "cale_fisier": "afine.png",
+            "titlu": "Afine",
+            "text_descriere": "Afine proaspete, perfecte pentru deserturi și smoothie-uri.",
+            "anotimp": "vara",
+            "licenta": "CC0",
+            "atribuire": ""
+        },
+        {
+            "cale_fisier": "caise.png",
+            "titlu": "Caise",
+            "text_descriere": "Caise uscate, dulci și aromate.",
+            "anotimp": "vara",
+            "licenta": "CC0",
+            "atribuire": ""
+        },
+        {
+            "cale_fisier": "capsuni.png",
+            "titlu": "Căpșuni",
+            "text_descriere": "Căpșuni deshidratate, pline de vitamina C.",
+            "anotimp": "vara",
+            "licenta": "CC0",
+            "atribuire": ""
+        },
+        {
+            "cale_fisier": "cirese.png",
+            "titlu": "Cireșe",
+            "text_descriere": "Cireșe confiate, un deliciu pentru orice ocazie.",
+            "anotimp": "vara",
+            "licenta": "CC0",
+            "atribuire": ""
+        },
+        {
+            "cale_fisier": "gutui.png",
+            "titlu": "Gutui",
+            "text_descriere": "Gutui uscate, cu un parfum inconfundabil.",
+            "anotimp": "toamna",
+            "licenta": "CC0",
+            "atribuire": ""
+        },
+        {
+            "cale_fisier": "mere.png",
+            "titlu": "Mere",
+            "text_descriere": "Felii de mere deshidratate, fără zahăr adăugat.",
+            "anotimp": "toamna",
+            "licenta": "CC-BY",
+            "atribuire": "Imagine de la Pixabay"
+        },
+        {
+            "cale_fisier": "mure.png",
+            "titlu": "Mure",
+            "text_descriere": "Mure sălbatice, culese manual.",
+            "anotimp": "vara",
+            "licenta": "CC0",
+            "atribuire": ""
+        },
+        {
+            "cale_fisier": "nuci.png",
+            "titlu": "Nuci",
+            "text_descriere": "Miez de nucă, bogat în Omega-3.",
+            "anotimp": "toamna",
+            "licenta": "CC0",
+            "atribuire": ""
+        },
+        {
+            "cale_fisier": "pere.png",
+            "titlu": "Pere",
+            "text_descriere": "Pere deshidratate, dulci și suculente.",
+            "anotimp": "toamna",
+            "licenta": "CC0",
+            "atribuire": ""
+        },
+        {
+            "cale_fisier": "piersici.png",
+            "titlu": "Piersici",
+            "text_descriere": "Piersici confiate, catifelate și aromate.",
+            "anotimp": "vara",
+            "licenta": "CC0",
+            "atribuire": ""
+        },
+        {
+            "cale_fisier": "prune.png",
+            "titlu": "Prune",
+            "text_descriere": "Prune uscate, ideale pentru o gustare rapidă.",
+            "anotimp": "toamna",
+            "licenta": "CC0",
+            "atribuire": ""
+        },
+        {
+            "cale_fisier": "visine.png",
+            "titlu": "Vișine",
+            "text_descriere": "Vișine confiate, cu un gust intens acrișor.",
+            "anotimp": "vara",
+            "licenta": "CC0",
+            "atribuire": ""
+        },
+        {
+            "cale_fisier": "zmeura.png",
+            "titlu": "Zmeură",
+            "text_descriere": "Zmeură deshidratată, plină de antioxidanți.",
+            "anotimp": "vara",
+            "licenta": "CC0",
+            "atribuire": ""
+        }
+    ]
+}

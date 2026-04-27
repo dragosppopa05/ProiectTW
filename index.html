@@ -7,7 +7,6 @@
 <head>
 
 
-
     <title>Magazin online de fructe uscate și confiate</title>
 
     <meta charset="utf-8" />
@@ -27,12 +26,12 @@
     <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
     <link rel="manifest" href="./site.webmanifest" />
 
-    <link rel="stylesheet" href="/resurse/CSS/general.css" type="text/css" />
-    <link rel="stylesheet" href="/resurse/SCSS/nav.css" type="text/css" />
-    <link rel="stylesheet" href="/resurse/CSS/nav1000.css" type="text/css" media="screen and (max-width: 1000px)" />
-    <link rel="stylesheet" href="/resurse/CSS/nav700.css" type="text/css" media="screen and (max-width: 700px)" />
-    <link rel="stylesheet" href="/resurse/CSS/resetare.css" type="text/css" />
-    <link rel="stylesheet" href="/resurse/CSS/print.css" type="text/css" media="print" />
+    <link rel="stylesheet" href="/resurse/css/general.css" type="text/css" />
+    <link rel="stylesheet" href="/resurse/css/nav.css" type="text/css" />
+    <link rel="stylesheet" href="/resurse/css/nav1000.css" type="text/css" media="screen and (max-width: 1000px)" />
+    <link rel="stylesheet" href="/resurse/css/nav700.css" type="text/css" media="screen and (max-width: 700px)" />
+    <link rel="stylesheet" href="/resurse/css/resetare.css" type="text/css" />
+    <link rel="stylesheet" href="/resurse/css/print.css" type="text/css" media="print" />
 
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.3.0/css/all.min.css" />
 
@@ -663,8 +662,8 @@
 
                     <embed src="/resurse/documente/brosura.pdf" type="application/pdf" width="600" height="400">
 
-                    <p>Dacă PDF-ul nu se afișează, poți <a href="/resurse/documente/brosura.pdf" download>descărca
-                            broșura</a>.
+                    <p>Dacă PDF-ul nu se afișează, poți<a href="/resurse/documente/brosura.pdf" download>descărca
+                            broșura.</a>
                     </p>
 
                 </section>
@@ -706,6 +705,20 @@
                         referrerpolicy="strict-origin-when-cross-origin" allowfullscreen>
                     </iframe>
                     <p>Playlistul se redă automat și se repetă după ultimul videoclip.</p>
+
+                </section>
+
+                <section id="video_prezentare">
+
+                    <h2>Prezentare video</h2>
+
+                    <video controls poster="/resurse/imagini/poster_fructe.jpg" preload="auto" class="video-responsive">
+                        <source src="/resurse/videoclipuri/fructe_mic_dejun.mp4" type="video/mp4">
+                        <source src="/resurse/videoclipuri/fructe_mic_dejun.webm" type="video/webm">
+                        <track src="/resurse/vtt/subtitrare_romana.vtt" kind="subtitles" srclang="ro" label="Română"
+                            default>
+                        <track src="/resurse/vtt/subtitrare_engleza.vtt" kind="subtitles" srclang="en" label="English">
+                    </video>
 
                 </section>
 
