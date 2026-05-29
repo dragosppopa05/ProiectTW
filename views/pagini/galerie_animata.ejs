@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+
+<html lang="ro">
+
+
+
+<head>
+
+
+    <title>Magazinul online „Esența Naturii” (Galerie Animată)</title>
+
+    <meta name="keywords" content="galerie, animata, fructe">
+    <meta name="description" content="Galerie animată cu fructe uscate și confiate.">
+
+    <%- include('../fragmente/head.ejs') %>
+    
+</head>
+
+
+<body>
+
+
+    <%- include('../fragmente/header.ejs') %>
+
+    <main>
+
+        <%- include('../fragmente/galerie_animata_fragment',
+                    { imagini: imagini, styleGalerieAnimata: styleGalerieAnimata }) %>
+
+    </main>
+
+    <%- include('../fragmente/footer.ejs') %>
+
+
+</body>
+
+
+
+</html>

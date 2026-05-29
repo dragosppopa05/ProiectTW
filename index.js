@@ -3,6 +3,7 @@ const path = require("path");
 const fs = require("fs");
 const sass = require("sass");
 const sharp = require("sharp");
+const pg = require("pg");
 
 const app = express();
 app.set("view engine", "ejs");
@@ -12,6 +13,47 @@ app.set("view engine", "ejs");
 console.log("Cale fisier", __filename);
 console.log("Folder index.js", __dirname);
 console.log("Folder curent (de lucru)", process.cwd());
+
+
+
+/* pentru baza de date de la curs, i.e. „cti_2026”:
+const client = new pg.Client({
+    database: "cti_2026",
+    user: "dragos",
+    password: "dragos",
+    host: "localhost",
+    port: 5432
+}
+);
+
+client.connect();
+*/
+
+
+
+const client = new pg.Client({
+    database: "fructe",
+    user: "dragos",
+    password: "dragos",
+    host: "localhost",
+    port: 5432
+});
+
+client.connect()
+    .then(() => console.log("Conectat la baza de date 'fructe'"))
+    .catch(err => console.error("Eroare la conectare:", err));
+
+
+
+client.query("select * from fructe where id>3", function (err, rez) {
+    if (err) {
+        console.log("Eroare", err);
+    }
+    else {
+        console.log(rez);
+    }
+}
+);
 
 
 
@@ -35,69 +77,26 @@ for (let folder of vect_foldere) {
 
 
 
-app.use("/resurse", express.static(path.join(__dirname, "resurse")));
-app.use("/dist", express.static(path.join(__dirname, "/node_modules/bootstrap/dist")));
+app.use("/resurse", express.static(path.join(__dirname, "resurse"))
+);
+
+
+
+app.use("/dist", express.static(path.join(__dirname, "/node_modules/bootstrap/dist"))
+);
+
+
+
+app.use(function (req, res, next) {
+    res.locals.vazutDeToti = [1,2,3];
+    next();
+}
+);
 
 
 
 app.get("/favicon.ico", function (req, res) {
     res.sendFile(path.join(__dirname, "resurse/ico/favicon/favicon.ico"));
-}
-);
-
-
-
-/* pentru etapa 4:
-app.get(["/", "/index", "/home"], function (req, res) {
-    res.render("pagini/index", {
-        ip: req.ip,
-        imagini: obGlobal.obImagini.imagini
-    }
-    );
-}
-);
-*/
-
-
-
-/* pentru etapa 5: */
-app.get(["/", "/index", "/home"], function (req, res) {
-    var luna = new Date().getMonth() + 1;
-    var anotimpCurent = "";
-    if (luna >= 3 && luna <= 5) anotimpCurent = "primavara";
-    else if (luna >= 6 && luna <= 8) anotimpCurent = "vara";
-    else if (luna >= 9 && luna <= 11) anotimpCurent = "toamna";
-    else anotimpCurent = "iarna";
-
-    var imaginiFiltrate = obGlobal.obImagini.imagini
-        .filter(imag => imag.anotimp === anotimpCurent)
-        .slice(0, 10);
-
-    let gridAreas = '';
-    let idx = 0;
-    let total = imaginiFiltrate.length;
-    let goale = [[1, 1], [3, 1]];
-    for (let r = 0; r < 4; r++) {
-        for (let c = 0; c < 3; c++) {
-            if (goale.some(g => g[0] === r && g[1] === c)) {
-                gridAreas += '. ';
-            } else if (idx < total) {
-                idx++;
-                gridAreas += `img${idx} `;
-            } else {
-                gridAreas += '. ';
-            }
-        }
-        gridAreas = gridAreas.trim() + ' " ';
-    }
-    gridAreas = '"' + gridAreas.trim().replace(/" "$/g, '') + '"';
-
-    res.render("pagini/index", {
-        ip: req.ip,
-        imagini: imaginiFiltrate,
-        gridAreas: gridAreas
-    }
-    );
 }
 );
 
@@ -110,10 +109,68 @@ app.get("/despre", function (req, res) {
 
 
 
-app.get("/galerie-statica", function (req, res) {
-    var imaginiToate = obGlobal.obImagini.imagini.slice(0, 10);
-    var gridAreas = '"img1 img2 img3" "img4 . img5" "img6 img7 img8" "img9 . img10"';
-    res.render("pagini/galerie-statica", { imagini: imaginiToate, gridAreas: gridAreas });
+app.get("/produse", function (req, res) {
+    let clauzaWhere="";
+    if (req.query.tip)
+        clauzaWhere=`where tip_produs='${req.query.tip}'`;
+
+    client.query(`select * from fructe ${clauzaWhere}`, function (err, rez) {
+        if (err) {
+            console.log("Eroare", err);
+            afisareEroare(res, 2);
+        }
+        else {
+            client.query("select * from unnest(enum_range(null::tipuri_fructe))", function(err, rezOptiuni){
+                if (err) {
+                    afisareEroare(res, 2);
+                }
+                else {
+                    res.render("pagini/produse", {
+                        produse: rez.rows,
+                        optiuni: rezOptiuni.rows //vectorul de inregistrari date de SELECT.
+                    }
+                    );
+                }
+            }
+            );
+        }
+    }
+    );
+}
+);
+
+
+
+app.get("/produs/:id", function (req, res) {
+    client.query(`select * from fructe where id=${req.params.id}`, function (err, rez) {
+        if (err) {
+            console.log("Eroare", err);
+            afisareEroare(res, 2);
+        }
+        else {
+            if (rez.rowCount==0)
+                afisareEroare(res, 404, "Produs inexistent");
+            else {
+                res.render("pagini/produs", {
+                    prod: rez.rows[0]
+                }
+                );
+            }
+        }
+    }
+    );
+}
+);
+
+
+
+/* pentru etapa 4:
+app.get(["/", "/index", "/home"], function (req, res) {
+    res.render("pagini/index", {
+        ip: req.ip,
+        imagini: obGlobal.obImagini.imagini
+    }
+    );
 }
 );
 
@@ -140,6 +197,14 @@ app.get("/cale2/:a/:b", function (req, res) {
     res.send(parseInt(req.params.a) + parseInt(req.params.b));
 }
 );
+
+
+
+app.get("/eroare", function (req, res) {
+    afisareEroare(res, 404, "Titlu înlocuit!");
+}
+);
+*/
 
 
 
@@ -181,7 +246,6 @@ function validareEroriJson(erori, caleFisier) {
             process.exit(1);
         }
     }
-
     try {
         const textEroriJson = fs.readFileSync(caleFisier, 'utf-8');
         const textEroriJsonStringVid = textEroriJson.replace(/(["'])(?:(?=(\\?))\2.)*?\1/g, '""');
@@ -257,28 +321,209 @@ function afisareEroare(res, identificator, titlu, text, imagine) {
 
 
 
+// pentru etapa 5:
+function obtineImaginiFiltrate() {
+    var luna = new Date().getMonth() + 1;
+    var anotimpCurent = "";
+    if (luna >= 3 && luna <= 5) anotimpCurent = "primavara";
+    else if (luna >= 6 && luna <= 8) anotimpCurent = "vara";
+    else if (luna >= 9 && luna <= 11) anotimpCurent = "toamna";
+    else anotimpCurent = "iarna";
+
+    return obGlobal.obImagini.imagini
+        .filter(imag => imag.anotimp === anotimpCurent)
+        .slice(0, 10);
+}
+
+
+
+function genereazaStyleGalerieStatica(imagini) {
+    var gridAreas = '"img1 img2 img3" "img4 . img5" "img6 img7 img8" "img9 . img10" "img11 img12 img13"';
+    var style = `<style>#grid-galerie-statica { grid-template-areas: ${gridAreas}; } `;
+    for (let i = 0; i < imagini.length; i++) {
+        style += `#grid-galerie-statica figure:nth-of-type(${i + 1}) { grid-area: img${i + 1}; } `;
+    }
+    style += `</style>`;
+    return style;
+}
+
+
+
+function genereazaGalerieAnimata() {
+    let numarImagini = Math.floor(Math.random() * 4) * 2 + 5;
+    let imaginiAnimate = obGlobal.obImagini.imagini.slice(-numarImagini);
+
+    let static = 0.8;
+    let micsorare = 1.8;
+    let rotatieStart = 0.6;
+    let fadeOutStart = 0.75;
+    let fadeOutEnd = 0.95;
+
+    let durataCiclu = static + micsorare;
+    let durataTotala = numarImagini * durataCiclu;
+
+    let procentStatic = (static / durataTotala) * 100;
+    let startRotatie = static + micsorare * rotatieStart;
+    let procentRotatieStart = (startRotatie / durataTotala) * 100;
+    let razaLaStart = 100 - ((startRotatie - static) / micsorare) * 100;
+
+    let fadeOutStartSec = static + micsorare * fadeOutStart;
+    let fadeOutEndSec   = static + micsorare * fadeOutEnd;
+
+    let procentFadeStart = fadeOutStart * 100;
+    let procentFadeEnd = fadeOutEnd * 100;
+    let procentActiv = (durataCiclu / durataTotala) * 100;
+
+    let continutScss = `$numar-imagini: ${numarImagini};\n`;
+    continutScss += `$durata-totala: ${durataTotala}s;\n`;
+    continutScss += `$durata-ciclu: ${durataCiclu}s;\n`;
+    continutScss += `$procent-static: ${procentStatic}%;\n`;
+    continutScss += `$procent-rotatie-start: ${procentRotatieStart}%;\n`;
+    continutScss += `$raza-la-start: ${razaLaStart}%;\n`;
+    continutScss += `$procent-fade-start: ${procentFadeStart}%;\n`;
+    continutScss += `$procent-fade-end: ${procentFadeEnd}%;\n`;
+    continutScss += `$procent-activ: ${procentActiv}%;\n`;
+    continutScss += `@import '_galerie_animata';\n`;
+
+    let caleTemp = path.join(obGlobal.folderScss, "_galerie_animata_temp.scss");
+    fs.writeFileSync(caleTemp, continutScss, "utf-8");
+
+    let caleCssAnimata = path.join(obGlobal.folderCss, "galerie_animata.css");
+    compileazaScss(caleTemp, caleCssAnimata);
+    let styleGalerieAnimata = `<style>${fs.readFileSync(caleCssAnimata, 'utf-8')}</style>`;
+
+    return {
+        imagini: imaginiAnimate,
+        numar: numarImagini,
+        style: styleGalerieAnimata
+    };
+}
+
+
+
+app.get(["/", "/index", "/home"], function (req, res) {
+    var imaginiFiltrate = obtineImaginiFiltrate();
+    var styleGalerieStatica = genereazaStyleGalerieStatica(imaginiFiltrate);
+    var galerieAnimata = genereazaGalerieAnimata();
+
+    res.render("pagini/index", {
+        ip: req.ip,
+        imagini: imaginiFiltrate,
+        imagini_animate: galerieAnimata.imagini,
+        styleGalerieStatica: styleGalerieStatica,
+        styleGalerieAnimata: galerieAnimata.style
+    }
+    );
+}
+);
+
+
+
+app.get("/galerie_statica", function (req, res) {
+    var imaginiFiltrate = obtineImaginiFiltrate();
+    var styleGalerieStatica = genereazaStyleGalerieStatica(imaginiFiltrate);
+
+    res.render("pagini/galerie_statica", {
+        imagini: imaginiFiltrate,
+        styleGalerieStatica: styleGalerieStatica
+    }
+    );
+}
+);
+
+
+
+app.get("/galerie_animata", function(req, res) {
+    var galerieAnimata = genereazaGalerieAnimata();
+
+    res.render("pagini/galerie_animata", {
+        imagini: galerieAnimata.imagini,
+        styleGalerieAnimata: galerieAnimata.style
+    }
+    );
+}
+);
+
+
+
+function validareGalerieJson(galerie, caleFisier) {
+    if (!galerie.hasOwnProperty("cale_galerie")) {
+        console.error(`Eroare: Proprietatea "cale_galerie" lipsește din fișierul ${caleFisier}`);
+        process.exit(1);
+    }
+
+    const caleGalerieAbs = path.join(__dirname, galerie.cale_galerie);
+
+    if (!fs.existsSync(caleGalerieAbs)) {
+        console.error(`Eroare: Folderul specificat în "cale_galerie" (${galerie.cale_galerie}) nu există pe disc.
+                       Calea completă: ${caleGalerieAbs}`);
+        process.exit(1);
+    }
+
+    if (!galerie.imagini || !Array.isArray(galerie.imagini)) {
+        console.error(`Eroare: Proprietatea "imagini" lipsește sau nu este un vector în ${caleFisier}`);
+        process.exit(1);
+    }
+
+    for (let imag of galerie.imagini) {
+        if (!imag.cale_fisier) {
+            console.error(`Eroare: Unei imagini din ${caleFisier} îi lipsește câmpul "cale_fisier".`);
+            process.exit(1);
+        }
+
+        const caleImgAbs = path.join(caleGalerieAbs, imag.cale_fisier);
+        if (!fs.existsSync(caleImgAbs)) {
+            console.error(`Eroare: Imaginea "${imag.cale_fisier}" nu există pe disc. Calea completă: ${caleImgAbs}`);
+            process.exit(1);
+        }
+    }
+
+    console.log(`Validarea fișierului "${caleFisier}" a trecut cu succes.`);
+}
+
+
+
 function initImagini() {
     var continut = fs.readFileSync(path.join(__dirname, "resurse/json/galerie.json"), "utf-8");
     obGlobal.obImagini = JSON.parse(continut);
+
+    validareGalerieJson(obGlobal.obImagini, path.join(__dirname, "resurse/json/galerie.json"));
+
     var vImagini = obGlobal.obImagini.imagini;
     var caleGalerie = obGlobal.obImagini.cale_galerie;
     var caleAbs = path.join(__dirname, caleGalerie);
+
+    var caleAbsMare = path.join(caleAbs, "mare");
     var caleAbsMediu = path.join(caleAbs, "mediu");
+    var caleAbsMic = path.join(caleAbs, "mic");
+
+    if (!fs.existsSync(caleAbsMare))
+    fs.mkdirSync(caleAbsMare, { recursive: true });
 
     if (!fs.existsSync(caleAbsMediu))
         fs.mkdirSync(caleAbsMediu, { recursive: true });
 
+    if (!fs.existsSync(caleAbsMic))
+        fs.mkdirSync(caleAbsMic, { recursive: true });
+
     for (let imag of vImagini) {
         let [numeFis, ext] = imag.cale_fisier.split(".");
         let caleFisAbs = path.join(caleAbs, imag.cale_fisier);
+
+        let caleFisMareAbs = path.join(caleAbsMare, numeFis + ".webp");
         let caleFisMediuAbs = path.join(caleAbsMediu, numeFis + ".webp");
+        let caleFisMicAbs = path.join(caleAbsMic, numeFis + ".webp");
 
-        if (!fs.existsSync(caleFisMediuAbs)) {
+        if (!fs.existsSync(caleFisMareAbs))
+            sharp(caleFisAbs).resize(500).toFile(caleFisMareAbs);
+        if (!fs.existsSync(caleFisMediuAbs))
             sharp(caleFisAbs).resize(300).toFile(caleFisMediuAbs);
-        }
-
+        if (!fs.existsSync(caleFisMicAbs))
+            sharp(caleFisAbs).resize(150).toFile(caleFisMicAbs);
+        
+        imag.fisier_mare = "/" + path.join(caleGalerie, "mare", numeFis + ".webp").replace(/\\/g, '/');
         imag.fisier_mediu = "/" + path.join(caleGalerie, "mediu", numeFis + ".webp").replace(/\\/g, '/');
-        imag.fisier_mare = "/" + path.join(caleGalerie, imag.cale_fisier).replace(/\\/g, '/');
+        imag.fisier_mic = "/" + path.join(caleGalerie, "mic", numeFis + ".webp").replace(/\\/g, '/');
     }
 }
 
@@ -290,7 +535,12 @@ function compileazaScss(caleScss, caleCss) {
     let rez;
     if (!caleCss) {
         let numeFisExt = path.basename(caleScss);
+
+        /*codul de la curs (functioneaza corect doar daca in numele fisierelor nu exista puncte - fara extensie):
         let numeFis = numeFisExt.split(".")[0];
+        */
+
+        let numeFis = numeFisExt.replace(/\.scss$/, "");
         caleCss = numeFis + ".css";
     }
 
@@ -325,7 +575,7 @@ function compileazaScss(caleScss, caleCss) {
 
 vFisiere = fs.readdirSync(obGlobal.folderScss);
 for (let numeFis of vFisiere) {
-    if (path.extname(numeFis) == ".scss") {
+    if (path.extname(numeFis) == ".scss" && !numeFis.startsWith("_")) {
         compileazaScss(numeFis);
     }
 }
@@ -334,17 +584,10 @@ for (let numeFis of vFisiere) {
 fs.watch(obGlobal.folderScss, function (eveniment, numeFis) {
     if (eveniment == "change" || eveniment == "rename") {
         let caleCompleta = path.join(obGlobal.folderScss, numeFis);
-        if (fs.existsSync(caleCompleta)) {
+        if (fs.existsSync(caleCompleta) && path.extname(numeFis) == ".scss" && !numeFis.startsWith("_")) {
             compileazaScss(caleCompleta);
         }
     }
-}
-);
-
-
-
-app.get("/eroare", function (req, res) {
-    afisareEroare(res, 404, "Titlu!");
 }
 );
 
@@ -382,9 +625,9 @@ app.get("/*pagina", function (req, res) {
                 res.send(rezRandare);
                 console.log("Rezultat randare", rezRandare);
             }
-        });
+        }
+        );
     }
-
     catch (err) {
 
         if (err.message.includes("Cannot find module")) {
@@ -395,7 +638,8 @@ app.get("/*pagina", function (req, res) {
             afisareEroare(res);
         }
     }
-});
+}
+);
 
 
 

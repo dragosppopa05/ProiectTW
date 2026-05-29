@@ -1,0 +1,42 @@
+<section id="galerie-statica" style="margin-top: 10rem;">
+
+    <h2>Galerie statică</h2>
+
+    <%- styleGalerieStatica %>
+
+    <div id="grid-galerie-statica">
+
+        <% if (typeof imagini !== 'undefined' && imagini.length > 0) { %>
+
+            <% for (let [index, imag] of imagini.entries()) { %>
+
+                <figure class="figura-galerie-statica">
+
+                    <picture>
+                        <source srcset="<%- imag.fisier_mic %>" media="(max-width: 700px)" />
+                        <source srcset="<%- imag.fisier_mediu %>" media="(max-width: 1000px)" />
+                        <div>
+                            <img src="<%- imag.fisier_mare %>" alt="<%= imag.titlu %>" title="<%= imag.text_descriere %>">
+                        </div>
+                    </picture>
+
+                    <figcaption>
+                        <%= imag.titlu %>
+                        <% if(imag.licenta === 'CC-BY') { %>
+                            <span class="atribuire">(<%= imag.atribuire %>)</span>
+                        <% } %>
+                    </figcaption>
+
+                </figure>
+                
+            <% } %>
+
+        <% } else { %>
+
+            <p>Nu există imagini disponibile pentru acest anotimp.</p>
+
+        <% } %>
+
+    </div>
+    
+</section>

@@ -21,8 +21,24 @@ body {
   --margine-pagina: 120px;
 }
 
+body.dark {
+  --culoare-fundal: #2B2B2B;
+  --culoare-fundal-rgb: 43, 43, 43;
+  --culoare-contur: #6CD421;
+  --culoare-contur-rgb: 108, 212, 33;
+  --culoare-text: #FCE5C1;
+  --culoare-text-rgb: 252, 229, 193;
+  --culoare-hover: #5F7B4A;
+  --culoare-hover-rgb: 95, 123, 74;
+  --culoare-detalii: #D98C4A;
+  --culoare-detalii-rgb: 217, 140, 74;
+  --culoare-link-vizitat: #3A2819;
+  --culoare-link-vizitat-rgb: 58, 40, 25;
+}
+
 html,
-body {
+body,
+body.dark {
   background-color: var(--culoare-fundal) !important;
 }
 
@@ -515,60 +531,184 @@ main a:active {
   opacity: 0.8;
 }
 
-#galerie-statica {
+#bine_ati_venit {
+  column-count: 3;
+  column-gap: 2rem;
+  column-rule: 1px solid var(--culoare-contur);
+}
+
+::selection {
+  color: var(--culoare-fundal);
+  background-color: var(--culoare-contur);
+}
+
+.text-plimbare-container {
   width: 100%;
-  margin: 2rem 0;
-}
-#galerie-statica h2 {
-  text-align: center;
-  margin-bottom: 1.5rem;
-  color: var(--culoare-detalii);
-}
-
-#grid-galerie {
-  display: grid;
-  gap: 10px;
-  counter-reset: index-imagini;
-  grid-template-columns: repeat(3, 1fr);
-}
-
-.figura-galerie {
-  position: relative;
+  margin: 1rem 0;
   overflow: hidden;
-  border-radius: 0;
-  transition: all 0.125s ease;
-  transform-origin: top center;
 }
-.figura-galerie:hover {
-  transform: scale(1.4);
-  opacity: 0.5;
-  border-radius: 15px;
+
+.text-plimbare {
+  display: inline-block;
+  white-space: nowrap;
+  color: var(--culoare-text);
+  font-size: 1.2rem;
+  font-weight: bold;
+  padding-left: 100%;
+  animation: plimbare 10s linear infinite;
 }
-.figura-galerie img {
-  width: 100%;
-  height: auto;
-  display: block;
+
+@keyframes plimbare {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
 }
-.figura-galerie figcaption {
-  counter-increment: index-imagini;
+.fundal-fix-container {
+  position: relative;
+  height: 500px;
+  margin-top: 2rem;
+  overflow: hidden;
 }
-.figura-galerie figcaption::before {
-  content: counter(index-imagini, lower-roman) ". ";
-}
-.figura-galerie figcaption {
-  text-align: center;
-  padding: 0.5rem;
-  background-color: rgba(0, 0, 0, 0.5);
-  color: white;
+
+.fundal-fix {
   position: absolute;
-  bottom: 0;
+  top: 0;
   left: 0;
   width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-image: url("/resurse/imagini/selectie-de-fructe-uscate-si-confiate-mare.jpg");
+  z-index: 0;
+}
+.fundal-fix::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-image: url("/resurse/imagini/poster_fructe.png");
+  opacity: 0;
+  animation: schimba-fundal 8s ease infinite;
 }
 
-.atribuire {
-  font-size: 0.8em;
+.fundal-fix-text {
+  position: relative;
+  z-index: 1;
+  color: white;
+  font-size: 2rem;
+  text-align: center;
+  padding-top: 200px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.6);
+}
+
+@keyframes schimba-fundal {
+  0%, 45% {
+    opacity: 0;
+  }
+  50%, 95% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.container-tabel {
+  overflow-x: auto;
+  margin: 1rem 0;
+}
+
+.tabel-responsive {
+  width: 100%;
+  border-collapse: collapse;
+  border: 5px inset var(--culoare-contur);
+}
+.tabel-responsive caption {
+  caption-side: bottom;
+  margin-top: 10px;
   font-style: italic;
+}
+.tabel-responsive th,
+.tabel-responsive td {
+  border: 1px solid var(--culoare-contur);
+  padding: 8px;
+  text-align: center;
+}
+.tabel-responsive th {
+  background-color: var(--culoare-detalii);
+  color: white;
+}
+
+.tabel-transpus {
+  width: 100%;
+  border-collapse: collapse;
+  border: 5px inset var(--culoare-contur);
+}
+.tabel-transpus caption {
+  caption-side: bottom;
+  margin-top: 10px;
+  font-style: italic;
+}
+.tabel-transpus th,
+.tabel-transpus td {
+  border: 1px solid var(--culoare-contur);
+  padding: 8px;
+  text-align: center;
+}
+.tabel-transpus th {
+  background-color: var(--culoare-detalii);
+  color: white;
+}
+
+.video-background-section {
+  position: relative;
+  height: 100vh;
+  overflow: hidden;
+  margin-top: 2rem;
+}
+
+.video-bg {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: -1;
+}
+
+.video-overlay {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: white;
+  text-align: center;
+  background-color: rgba(0, 0, 0, 0.4);
+  padding: 2rem;
+  z-index: 1;
+}
+.video-overlay h2 {
+  font-size: 3rem;
+  margin-bottom: 1rem;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.7);
+}
+.video-overlay p {
+  font-size: 1.5rem;
+  text-shadow: 1px 1px 4px rgba(0, 0, 0, 0.7);
 }
 
 @media screen and (max-width: 1200px) {
@@ -583,12 +723,83 @@ main a:active {
     grid-template-areas: "prezentare prezentare" "tabel tabel" "calendar anunturi" "utilizatori statistici" "server diverse";
     gap: 15px;
   }
-  #grid-galerie {
-    grid-template-columns: repeat(2, 1fr) !important;
-    grid-template-areas: none !important;
+  #bine_ati_venit {
+    column-count: 1;
+    column-rule: none;
   }
-  #grid-galerie .figura-galerie {
-    grid-area: auto !important;
+  .tabel-responsive {
+    border: none;
+  }
+  .tabel-responsive thead {
+    display: none;
+  }
+  .tabel-responsive tbody,
+  .tabel-responsive tr,
+  .tabel-responsive td {
+    display: block;
+    width: 100%;
+  }
+  .tabel-responsive tr {
+    margin-bottom: 1rem;
+    border: 1px solid var(--culoare-contur);
+    background-color: var(--culoare-fundal);
+  }
+  .tabel-responsive td {
+    text-align: right;
+    padding: 0.5rem 0.5rem 0.5rem 50%;
+    position: relative;
+    border: none;
+    border-bottom: 1px solid var(--culoare-contur);
+  }
+  .tabel-responsive td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 45%;
+    padding: 0.5rem;
+    font-weight: bold;
+    text-align: left;
+    color: var(--culoare-text);
+    background-color: rgba(var(--culoare-contur-rgb), 0.2);
+    white-space: nowrap;
+  }
+  .tabel-transpus {
+    border: none;
+  }
+  .tabel-transpus thead {
+    display: none;
+  }
+  .tabel-transpus tbody,
+  .tabel-transpus tr,
+  .tabel-transpus td {
+    display: block;
+    width: 100%;
+  }
+  .tabel-transpus tr {
+    margin-bottom: 1rem;
+    border: 1px solid var(--culoare-contur);
+    background-color: var(--culoare-fundal);
+  }
+  .tabel-transpus td {
+    text-align: right;
+    padding: 0.5rem 0.5rem 0.5rem 50%;
+    position: relative;
+    border: none;
+    border-bottom: 1px solid var(--culoare-contur);
+  }
+  .tabel-transpus td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 45%;
+    padding: 0.5rem;
+    font-weight: bold;
+    text-align: left;
+    color: var(--culoare-text);
+    background-color: rgba(var(--culoare-contur-rgb), 0.2);
+    white-space: nowrap;
   }
 }
 @media screen and (max-width: 700px) {
@@ -602,11 +813,83 @@ main a:active {
     display: block;
     gap: 10px;
   }
-  #grid-galerie {
-    grid-template-columns: 1fr !important;
+  #bine_ati_venit {
+    column-count: 1;
+    column-rule: none;
   }
-  #grid-galerie .figura-galerie {
-    grid-area: auto !important;
+  .tabel-responsive {
+    border: none;
+  }
+  .tabel-responsive thead {
+    display: none;
+  }
+  .tabel-responsive tbody,
+  .tabel-responsive tr,
+  .tabel-responsive td {
+    display: block;
+    width: 100%;
+  }
+  .tabel-responsive tr {
+    margin-bottom: 1rem;
+    border: 1px solid var(--culoare-contur);
+    background-color: var(--culoare-fundal);
+  }
+  .tabel-responsive td {
+    text-align: right;
+    padding: 0.5rem 0.5rem 0.5rem 50%;
+    position: relative;
+    border: none;
+    border-bottom: 1px solid var(--culoare-contur);
+  }
+  .tabel-responsive td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 45%;
+    padding: 0.5rem;
+    font-weight: bold;
+    text-align: left;
+    color: var(--culoare-text);
+    background-color: rgba(var(--culoare-contur-rgb), 0.2);
+    white-space: nowrap;
+  }
+  .tabel-transpus {
+    border: none;
+  }
+  .tabel-transpus thead {
+    display: none;
+  }
+  .tabel-transpus tbody,
+  .tabel-transpus tr,
+  .tabel-transpus td {
+    display: block;
+    width: 100%;
+  }
+  .tabel-transpus tr {
+    margin-bottom: 1rem;
+    border: 1px solid var(--culoare-contur);
+    background-color: var(--culoare-fundal);
+  }
+  .tabel-transpus td {
+    text-align: right;
+    padding: 0.5rem 0.5rem 0.5rem 50%;
+    position: relative;
+    border: none;
+    border-bottom: 1px solid var(--culoare-contur);
+  }
+  .tabel-transpus td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 45%;
+    padding: 0.5rem;
+    font-weight: bold;
+    text-align: left;
+    color: var(--culoare-text);
+    background-color: rgba(var(--culoare-contur-rgb), 0.2);
+    white-space: nowrap;
   }
   * {
     animation: none;

@@ -1,0 +1,141 @@
+h2 {
+    text-align: center;
+    margin-bottom: 1.5rem;
+    color: var(--culoare-detalii);
+}
+
+
+
+.galerie-animata-container {
+    position: relative;
+    overflow: hidden;
+    width: 200px;
+    height: 200px;
+    margin: 2rem auto;
+    box-sizing: content-box;
+    border-width: 30px;
+    border-style: solid;
+    border-image: url('/resurse/imagini/border_fructe.png') 30 round;
+}
+
+
+
+.galerie-animata-container:hover .imagine-animata {
+    animation-play-state: paused;
+}
+
+
+
+.galerie-animata-imagini {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+
+
+.titlu-animat {
+    position: absolute;
+    bottom: 10px;
+    left: 0;
+    width: 100%;
+    background-color: #f5f5f5 !important;
+    color: black !important;
+    text-align: center;
+    padding: 4px 0;
+    font-size: 0.9rem;
+    white-space: nowrap;
+    pointer-events: none;
+}
+
+
+
+.imagine-animata {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200px;
+    height: 200px;
+    opacity: 0;
+    clip-path: circle(0% at 50% 50%);
+    animation: cerc-disparitie $durata-totala linear infinite;
+    animation-fill-mode: both;
+
+    @for $i from 1 through $numar-imagini {
+        &:nth-child(#{$i}) {
+            z-index: #{100 - $i};
+            animation-delay: #{($i - 1) * $durata-ciclu};
+        }
+    }
+
+    img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+}
+
+
+
+
+
+@keyframes cerc-disparitie {
+    0% {
+        opacity: 1;
+        clip-path: circle(100% at 50% 50%);
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    #{$procent-static} {
+        opacity: 1;
+        clip-path: circle(100% at 50% 50%);
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    #{$procent-rotatie-start} {
+        opacity: 1;
+        clip-path: circle(#{$raza-la-start} at 50% 50%);
+        transform: translate(-50%, -50%) rotate(0deg);
+    }
+
+    #{$procent-fade-start} {
+        opacity: 1;
+    }
+
+    #{$procent-fade-end} {
+        opacity: 0;
+        clip-path: circle(0% at 50% 50%);
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+
+    #{$procent-activ} {
+        opacity: 0;
+        clip-path: circle(0% at 50% 50%);
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+
+    100% {
+        opacity: 0;
+        clip-path: circle(0% at 50% 50%);
+        transform: translate(-50%, -50%) rotate(360deg);
+    }
+}
+
+
+
+
+
+@media screen and (max-width: 1000px) {
+    .galerie-animata-container {
+        display: none;
+    }
+}
+
+
+
+@media screen and (max-width: 700px) {
+    .galerie-animata-container {
+        display: none;
+    }
+}

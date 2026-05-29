@@ -7,7 +7,7 @@
 <head>
 
 
-    <title>Galerie statică - Esența Naturii</title>
+    <title>Magazinul online „Esența Naturii” (Galerie Statică)</title>
 
     <meta name="keywords" content="galerie, fructe, uscate, confiate">
     <meta name="description" content="Galerie statică cu fructe uscate și confiate.">
@@ -22,9 +22,14 @@
 
 
     <%- include('../fragmente/header.ejs') %>
+
     <main>
-        <%- include('../fragmente/galerie', { imagini: imagini, gridAreas: gridAreas }) %>
+
+        <%- include('../fragmente/galerie_statica_fragment',
+                    { imagini: imagini, styleGalerieStatica: styleGalerieStatica }) %>
+
     </main>
+    
     <%- include('../fragmente/footer.ejs') %>
 
 

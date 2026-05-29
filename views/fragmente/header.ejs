@@ -1,5 +1,7 @@
 <header>
 
+    <script src="/resurse/js/tema.js"></script>
+    
     <nav>
 
         <label id="hamburger_icon_meniu" for="ch-meniu">
@@ -15,7 +17,8 @@
         <ul class="meniu">
 
             <li>
-                <a href="#">
+
+                <a href="/index">
                     <div id="acasa_text" class="text-icon">Acasă</div>
                     <div id="acasa_icon" class="imagine-icon">
                         <span class="fa-solid fa-house"></span>
@@ -32,20 +35,20 @@
                                 rețete</span></a></li>
                     <li><a href="/index#playlist_yt"><span class="text-icon">Playlist YouTube</span></a></li>
                 </ul>
+
             </li>
 
             <li>
-                <a href="#">
+
+                <a href="/despre">
+
                     <div id="despre_text" class="text-icon">Despre</div>
                     <div id="despre_icon" class="imagine-icon">
                         <span class="fa-solid fa-circle-info"></span>
                     </div>
                 </a>
 
-
                 <ul>
-                    <li><a href="/despre"><span class="text-icon">Despre noi</span></a></li>
-                    <li><a href="/despre#acid_ascorbic_math_ml"><span class="text-icon">Vitamina C</span></a></li>
                     <li><a href="/despre#brosura_pdf"><span class="text-icon">Broșură rețete</span></a></li>
                     <li><a href="/despre#harta_interactiva_a_produselor"><span class="text-icon">Harta
                                 produselor</span></a></li>
@@ -54,6 +57,7 @@
             </li>
 
             <li>
+
                 <a href="#">
                     <div id="produse_text" class="text-icon">Produse</div>
                     <div id="produse_icon" class="imagine-icon">
@@ -62,18 +66,19 @@
                 </a>
 
                 <ul>
-                    <li><a href="#produse"><span class="text-icon">Tabel produse</span></a></li>
-                    <li><a href="#orar"><span class="text-icon">Tabel orar</span></a></li>
-                    <li><a href="#statistici"><span class="text-icon">Statistici</span></a></li>
-                    <li><a href="#linkuri_utile"><span class="text-icon">Linkuri utile</span></a></li>
-
-                    <li><a href="galerie-statica.html"><span class="text-icon">Galerie statică</span></a></li>
-                    <li><a href="galerie-dinamica.html"><span class="text-icon">Galerie dinamică</span></a></li>
+                    <li><a href="/produse"><span class="text-icon">Toate</span></a></li>
+                    <li><a href="/produse?tip=uscate"><span class="text-icon">Fructe uscate</span></a></li>
+                    <li><a href="/produse?tip=confiate"><span class="text-icon">Fructe confiate</span></a></li>
+                    <li><a href="/produse?tip=deshidratate"><span class="text-icon">Deshidratate</span></a></li>
+                    <li><a href="/produse?tip=mix"><span class="text-icon">Mixuri</span></a></li>
+                    <li><a href="/galerie_statica"><span class="text-icon">Galerie statică</span></a></li>
+                    <li><a href="/galerie_animata"><span class="text-icon">Galerie animată</span></a></li>
                 </ul>
 
             </li>
 
             <li>
+
                 <a href="#">
                     <div id="beneficii_text" class="text-icon">Beneficii</div>
                     <div id="beneficii_icon" class="imagine-icon">
@@ -82,15 +87,16 @@
                 </a>
 
                 <ul>
-                    <li><a href="#statistici"><span class="text-icon">Satisfacție clienți</span></a></li>
-                    <li><a href="#acid_ascorbic_math_ml"><span class="text-icon">Vitamina C</span></a></li>
-                    <li><a href="#videoclipuri_cu_beneficii_si_retete"><span class="text-icon">Video
+                    <li><a href="/index#statistici"><span class="text-icon">Satisfacție clienți</span></a></li>
+                    <li><a href="/index#acid_ascorbic_math_ml"><span class="text-icon">Vitamina C</span></a></li>
+                    <li><a href="/index#videoclipuri_cu_beneficii_si_retete"><span class="text-icon">Video
                                 beneficii</span></a></li>
                 </ul>
 
             </li>
 
             <li>
+
                 <a href="#">
                     <div id="contact_text" class="text-icon">Contact</div>
                     <div id="contact_icon" class="imagine-icon">
@@ -99,8 +105,8 @@
                 </a>
 
                 <ul>
-                    <li><a href="#orar"><span class="text-icon">Program</span></a></li>
-                    <li><a href="#contact"><span class="text-icon">Date de contact</span></a></li>
+                    <li><a href="/index#orar"><span class="text-icon">Program</span></a></li>
+                    <li><a href="/index#contact"><span class="text-icon">Date de contact</span></a></li>
                 </ul>
 
             </li>
@@ -109,8 +115,10 @@
 
     </nav>
 
-    <h1 class="fleur-de-leah-regular reflexie" data-text="Magazinul online „Esența Naturii”">
+    <h1 id="titlu_magazin" class="c1 c2 c3 fleur-de-leah-regular reflexie" data-text="Magazinul online „Esența Naturii”">
         Magazinul online „Esența Naturii” <i class="fa-solid fa-seedling fa-bounce"></i>
     </h1>
+
+    <button id="schimba_tema">Schimba tema</button>
 
 </header>

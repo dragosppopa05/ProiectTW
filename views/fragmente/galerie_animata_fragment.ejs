@@ -1,0 +1,26 @@
+<section id="galerie-animata" style="margin-top: 10rem;">
+
+    <h2>Galerie animată</h2>
+
+    <%- styleGalerieAnimata %>
+
+        <div class="galerie-animata-container">
+
+            <div class="galerie-animata-imagini">
+
+                <% for (let imag of imagini) { %>
+
+                    <div class="imagine-animata">
+
+                        <img src="<%- imag.fisier_mare %>" alt="<%= imag.titlu %>">
+                        <span class="titlu-animat"><%= imag.titlu %></span>
+                        
+                    </div>
+
+                <% } %>
+
+            </div>
+
+        </div>
+
+</section>
