@@ -49,7 +49,7 @@ h2 {
   height: 200px;
   opacity: 0;
   clip-path: circle(0% at 50% 50%);
-  animation: cerc-disparitie 18.2s linear infinite;
+  animation: cerc-disparitie 13s linear infinite;
   animation-fill-mode: both;
 }
 .imagine-animata:nth-child(1) {
@@ -72,14 +72,6 @@ h2 {
   z-index: 95;
   animation-delay: 10.4s;
 }
-.imagine-animata:nth-child(6) {
-  z-index: 94;
-  animation-delay: 13s;
-}
-.imagine-animata:nth-child(7) {
-  z-index: 93;
-  animation-delay: 15.6s;
-}
 .imagine-animata img {
   width: 100%;
   height: 100%;
@@ -92,12 +84,12 @@ h2 {
     clip-path: circle(100% at 50% 50%);
     transform: translate(-50%, -50%) rotate(0deg);
   }
-  4.3956043956% {
+  6.1538461538% {
     opacity: 1;
     clip-path: circle(100% at 50% 50%);
     transform: translate(-50%, -50%) rotate(0deg);
   }
-  10.3296703297% {
+  14.4615384615% {
     opacity: 1;
     clip-path: circle(40% at 50% 50%);
     transform: translate(-50%, -50%) rotate(0deg);
@@ -110,7 +102,7 @@ h2 {
     clip-path: circle(0% at 50% 50%);
     transform: translate(-50%, -50%) rotate(360deg);
   }
-  14.2857142857% {
+  20% {
     opacity: 0;
     clip-path: circle(0% at 50% 50%);
     transform: translate(-50%, -50%) rotate(360deg);

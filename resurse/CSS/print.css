@@ -138,6 +138,11 @@ body::after {
   line-height: 1.5;
 }
 
+.produs {
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+
 @page :left {
   margin-left: 2cm;
   margin-right: 1cm;

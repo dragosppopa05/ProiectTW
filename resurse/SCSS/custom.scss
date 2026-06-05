@@ -13,11 +13,11 @@ $link-hover-color: #6CD421;
 
 $grid-breakpoints: (
   xs: 0,
-  sm: 576px,
-  md: 800px,
+  sm: 500px,
+  md: 700px,
   lg: 1000px,
-  xl: 1300px,
-  xxl: 1600px
+  xl: 1200px,
+  xxl: 1400px
 );
 
 $border-radius: 0.5rem;
@@ -35,5 +35,16 @@ $font-family-base: 'Times New Roman', Times, serif;
 
 $spacer: 1.25rem;
 $enable-shadows: true;
+
+$btn-border-width: 2px;
+
+$form-range-thumb-width: 1.5rem;
+$form-range-thumb-height: 1.5rem;
+$form-range-thumb-bg: var(--culoare-detalii);
+$form-range-thumb-box-shadow: 0 0 0 1px var(--culoare-contur);
+$form-range-thumb-active-bg: var(--culoare-text);
+
+$form-range-track-bg: var(--culoare-contur);
+$form-range-track-height: 0.5rem;
 
 @import '../../node_modules/bootstrap/scss/bootstrap';

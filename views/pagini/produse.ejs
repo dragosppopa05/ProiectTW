@@ -29,90 +29,252 @@
         <%- include("../fragmente/header") %>
 
         <main>
-            
-            <label> Nume: <input type="text" id="inp-nume"></label>
 
-            <div> Calorii:
+            <div class="filtre-container">
+                
+                <div class="filtru">
 
-                <p><label>Dietetic (calorii &lt; 350)
-                    <input id="i_rad1"  name="gr_rad" value="0:350" type="radio"/>
-                </label></p>
+                    <label for="inp-nume">Nume:</label>
+                    
+                    <input type="text" id="inp-nume" list="lista-nume" placeholder="Caută după nume...">
 
-                <p><label>Mediu (350 &le; calorii &lt; 700)
-                    <input id="i_rad2"  name="gr_rad" value="350:700" type="radio"/>
-                </label></p>
+                    <datalist id="lista-nume">
+                        <% for (let produs of locals.produse) { %>
+                            <option value="<%= produs.nume %>">
+                        <% } %>
+                    </datalist>
 
-                <p><label>Ridicat caloric (700 &le; calorii)
-                    <input id="i_rad3" name="gr_rad" value="700:1000000000" type="radio"/>
-                </label></p>
+                </div>
 
-                <p><label>Toate
-                    <input id="i_rad4" checked name="gr_rad" value="toate" type="radio"/>
-                </label></p>
+                <div class="filtru">
 
+                    <label for="inp-pret">Preț minim:</label>
+                    
+                    <div class="d-flex align-items-center gap-1">
+                        <span id="pret-min-label"><%= pret_min %></span>
+                        <input type="range" class="form-range" id="inp-pret" value="0" min="0" max="70">
+                        <span id="pret-max-label"><%= pret_max %></span>
+                        <span id="infoRange">(0)</span>
+                    </div>
+
+                </div>
+
+                <div class="filtru">
+
+                    <label>Calorii:</label>
+
+                    <div class="btn-group" role="group" aria-label="Calorii">
+                        <% 
+                        let calMin = locals.cal_min || 0;
+                        let calMax = locals.cal_max || 1000;
+                        let interval = Math.floor((calMax - calMin) / 3);
+                        let mijloc1 = calMin + interval;
+                        let mijloc2 = calMin + 2 * interval;
+                        %>
+
+                        <input type="radio" class="btn-check" name="gr_rad" id="gr_rad1" value="<%= calMin %>:<%= mijloc1 %>" autocomplete="off">
+                        <label class="btn btn-outline-primary" for="gr_rad1">Dietetic (&lt;<%= mijloc1 %>)</label>
+
+                        <input type="radio" class="btn-check" name="gr_rad" id="gr_rad2" value="<%= mijloc1 %>:<%= mijloc2 %>" autocomplete="off">
+                        <label class="btn btn-outline-primary" for="gr_rad2">Mediu (<%= mijloc1 %>-<%= mijloc2 %>)</label>
+
+                        <input type="radio" class="btn-check" name="gr_rad" id="gr_rad3" value="<%= mijloc2 %>:<%= calMax+1 %>" autocomplete="off">
+                        <label class="btn btn-outline-primary" for="gr_rad3">Ridicat (≥<%= mijloc2 %>)</label>
+
+                        <input type="radio" class="btn-check" name="gr_rad" id="gr_rad4" value="toate" checked autocomplete="off">
+                        <label class="btn btn-outline-primary" for="gr_rad4">Toate</label>
+                    </div>
+                    
+                </div>
+
+                <div class="filtru">
+
+                    <label>Ingrediente:</label>
+
+                    <div class="ingrediente-grup">
+
+                        <% 
+                        let toateIngredientele = new Set();
+                        for (let produs of locals.produse) {
+                            for (let ingredient of produs.ingrediente) {
+                                toateIngredientele.add(ingredient);
+                            }
+                        }
+
+                        for (let ingredient of Array.from(toateIngredientele).sort()) { %>
+                            <div class="ingredient-rand">
+                                <input type="checkbox" class="btn-check chk-ingredient"
+                                       id="chk_<%= ingredient %>" value="<%= ingredient %>" autocomplete="off">
+                                <label class="btn btn-outline-info btn-sm" for="chk_<%= ingredient %>">
+                                       <%= ingredient %></label>
+
+                                <input type="radio" class="btn-check" name="rad_<%= ingredient %>"
+                                       id="rad_are_<%= ingredient %>" value="are" checked autocomplete="off">
+                                <label class="btn btn-outline-success btn-sm" for="rad_are_<%= ingredient %>">
+                                       are</label>
+
+                                <input type="radio" class="btn-check" name="rad_<%= ingredient %>"
+                                       id="rad_nu_<%= ingredient %>" value="nu are" autocomplete="off">
+                                <label class="btn btn-outline-danger btn-sm" for="rad_nu_<%= ingredient %>">
+                                       nu are</label>
+                            </div>
+                        <% } %>
+
+                    </div>
+
+                </div>
+
+                <div class="filtru">
+
+                    <div class="form-floating">
+                        <label for="inp-descriere">Descriere:</label>
+                        <textarea id="inp-descriere" class="form-control" rows="2"
+                                  placeholder="Caută în descriere...">
+                        </textarea>
+                    </div>
+
+                </div>
+
+                <div class="filtru">
+
+                    <label for="inp-tip-produs">Tip produs:</label>
+
+                    <select id="inp-tip-produs">
+                        <option value="toate" selected>toate</option>
+                        <% for (let optiune of locals.optiuni) { %>
+                            <option value="<%- optiune.nume %>"><%- optiune.nume %></option>
+                        <% } %>
+                    </select>
+
+                </div>
+
+                <div class="filtru">
+                    
+                    <label for="inp-mod-prezentare">Mod prezentare:</label>
+
+                    <select id="inp-mod-prezentare" multiple size="4">
+                        <% for (let mod of locals.moduri) { %>
+                            <option value="<%- mod.nume %>"><%- mod.nume %></option>
+                        <% } %>
+                    </select>
+
+                    <small>Ține Ctrl apăsat pentru selecție multiplă.</small>
+
+                </div>
+
+                <div class="filtru">
+
+                    <input type="checkbox" class="btn-check" id="inp-diabetici" autocomplete="off">
+                    <label class="btn btn-outline-primary" for="inp-diabetici">Doar produse pentru diabetici</label>
+
+                </div>
+
+                <div class="butoane-filtre">
+
+                    <div class="butoane-filtre d-flex flex-wrap gap-2 mb-3">
+
+                        <button id="filtrare" class="btn btn-primary btn-sm">
+                            <i class="bi bi-funnel"></i>
+                            <span class="d-none d-md-inline">Filtrează</span>
+                        </button>
+
+                        <button id="resetare" class="btn btn-dark btn-sm">
+                            <i class="bi bi-arrow-counterclockwise"></i>
+                            <span class="d-none d-md-inline">Resetează</span>
+                        </button>
+
+                        <button id="sortCrescNume" class="btn btn-success btn-sm">
+                            <i class="bi bi-sort-up"></i>
+                            <span class="d-none d-md-inline">Sortează crescător</span>
+                        </button>
+
+                        <button id="sortDescrescNume" class="btn btn-danger btn-sm">
+                            <i class="bi bi-sort-down"></i>
+                            <span class="d-none d-md-inline">Sortează descrescător</span>
+                        </button>
+
+                        <button id="calculeaza" class="btn btn-info btn-sm">
+                            <i class="bi bi-calculator"></i>
+                            <span class="d-none d-md-inline">Calculează maxim</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <p id="p-suma">Apăsați Alt+"c" pentru suma prețurilor produselor afișate.</p>
+                
             </div>
-
-
-            <label> Pret minim: <input type="range" id="inp-pret" value="0" min="0"  max="70"> <span id="infoRange">(0)</span></label>
             
-            <label>Select simplu:
-
-                <select id="inp-categorie">
-
-                    <option id="sel-toate" selected value="toate">toate</option>
-
-                    <% for (let optiune of locals.optiuni) { %>
-
-                        <option value="<%- optiune.tipuri_fructe %>"><%- optiune.tipuri_fructe %></option>
-
-                    <% } %>
-
-                </select>
-
-            </label>
-
-            <p>
-
-                <button class="c1 c2 c3" id="filtrare">Filtreaza</button> 
-
-                <button id="resetare">Reseteaza</button><br/>
-                <button id="sortCrescNume">Sorteaza crescator dupa pret si apoi dupa nume</button>
-                <button id="sortDescrescNume">Sorteaza descrescator dupa pret si apoi dupa nume</button>
-            
-            </p>
-        
-            <p id="p-suma">Apăsați Alt+"c" pentru suma preturilor produselor afișate. </p>
-    
             <section id="produse">
 
                 <h2>Produse</h2>
 
                 <div class="grid-produse">
 
-                    <% for (let prod of locals.produse) { %>
+                    <% for (let produs of locals.produse) { %>
 
-                        <article class="produs" >
+                        <article id="artc-<%= produs.id %>" class="produs
+                            <%= produs.categorie.replace(/\s+/g, '-') %>">
+                            
+                            <h3><a href="/produs/<%= produs.id %>"><%= produs.nume %></a></h3>
 
-                            <h3 class="nume">Nume: <a href="/produs/<%-prod.id %>" ><span class="val-nume"><%- prod.nume%></span></a></h3>
-                            
-                            <div class="info-prod">
-                                <p class="pret">Pret: <span class="val-pret"><%- prod.pret%></span></p>
-                                <p class="calorii">Calorii: <span class="val-calorii"><%- prod.calorii%></span></p>
-                                <p class="gramaj">Gramaj: <span class="val-gramaj"><%- prod.gramaj%></span></p>
-                            
+                            <div class="produs-coloane">
+                                
+                                <div class="produs-stanga">
+
+                                    <img src="/resurse/imagini/<%= produs.imagine %>" alt="<%= produs.nume %>">
+
+                                    <ul class="caracteristici">
+                                        <li>
+                                            <span class="eticheta">Preț:</span>
+                                            <span class="valoare" style="white-space: nowrap;"><%= produs.pret %> lei
+                                            </span>
+                                        </li>
+                                        <li>
+                                            <span class="eticheta">Mod prezentare:</span>
+                                            <span class="valoare"><%= produs.mod_prezentare %></span>
+                                        </li>
+                                        <li>
+                                            <span class="eticheta">Ingrediente:</span>
+                                            <span class="valoare"><%= produs.ingrediente.join(', ') %></span>
+                                        </li>
+                                        <li>
+                                            <span class="eticheta">Dată adăugare:</span>
+                                            <time datetime="<%= produs.data_adaugare.toISOString() %>">
+                                            <%= formatDateRomana(produs.data_adaugare) %></time>
+                                        </li>
+                                        <li>
+                                            <span class="eticheta">Pentru diabetici:</span>
+                                            <span class="valoare"><%= produs.pentru_diabetici ? 'Da.' : 'Nu.' %>
+                                            </span>
+                                        </li>
+                                    </ul>
+
+                                </div>
+
+                                <div class="produs-dreapta">
+
+                                    <p class="categorie"><strong>Categorie:</strong> <%= produs.categorie %></p>
+                                    <p class="descriere"><strong>Descriere:</strong> <%= produs.descriere %></p>
+
+                                </div>
+
                             </div>
                             
-                            <p class="categorie">Categorie:<span class="val-categorie"><%- prod.categorie%></span></p>
+                            <span class="val-nume" style="display:none;"><%= produs.nume %></span>
+                            <span class="val-descriere" style="display:none;"><%= produs.descriere %></span>
+                            <span class="val-categorie" style="display:none;"><%= produs.categorie %></span>
+                            <span class="val-tip-produs" style="display:none;"><%= produs.tip_produs %></span>
+                            <span class="val-pret" style="display:none;"><%= produs.pret %></span>
+                            <span class="val-calorii" style="display:none;"><%= produs.calorii %></span>
+                            <span class="val-mod-prezentare" style="display:none;"><%= produs.mod_prezentare %>
+                            </span>
+                            <span class="val-ingrediente" style="display:none;"><%= produs.ingrediente.join(', ') %>
+                            </span>
+                            <span class="val-pentru-diabetici" style="display:none;"><%= produs.pentru_diabetici %>
+                            </span>
                             
-                            <figure>
-                                <a href="/produs/<%-prod.id %>" ><img src="/resurse/imagini/produse/<%- prod.imagine %>" style="width:50%;height:auto;" alt="[imagine <%- prod.nume %>]" /></a>
-                            </figure>
-                            
-                            <label class="selecteaza-cos">
-                                Selectează:<br/>
-                                <input type="checkbox" class="select-cos" value="<%-prod.id %>" autocomplete="off">
-                            </label>
-
                         </article>
 
                     <% } %>

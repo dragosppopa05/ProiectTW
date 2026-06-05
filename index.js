@@ -40,12 +40,12 @@ const client = new pg.Client({
 });
 
 client.connect()
-    .then(() => console.log("Conectat la baza de date 'fructe'"))
-    .catch(err => console.error("Eroare la conectare:", err));
+    .then(() => console.log("Conectat la baza de date 'fructe'!"))
+    .catch(eroare => console.error("Eroare la conectare:", eroare));
 
 
 
-client.query("select * from fructe where id>3", function (err, rez) {
+/* client.query("SELECT * FROM fructe WHERE id > 3", function (err, rez) {
     if (err) {
         console.log("Eroare", err);
     }
@@ -54,6 +54,7 @@ client.query("select * from fructe where id>3", function (err, rez) {
     }
 }
 );
+*/
 
 
 
@@ -95,6 +96,27 @@ app.use(function (req, res, next) {
 
 
 
+app.use(function (req, res, next) {
+    res.locals.formatDateRomana = formatDateRomana;
+    next();
+}
+);
+
+
+
+app.use(function (req, res, next) {
+    client.query("SELECT unnest(enum_range(null::categorii_fructe)) AS nume", (err, rez) => {
+        if (!err) {
+            res.locals.categorii = rez.rows.map(rezultat => rezultat.nume);
+        }
+        next();
+    }
+    );
+}
+);
+
+
+
 app.get("/favicon.ico", function (req, res) {
     res.sendFile(path.join(__dirname, "resurse/ico/favicon/favicon.ico"));
 }
@@ -110,30 +132,54 @@ app.get("/despre", function (req, res) {
 
 
 app.get("/produse", function (req, res) {
-    let clauzaWhere="";
-    if (req.query.tip)
-        clauzaWhere=`where tip_produs='${req.query.tip}'`;
+    let clauzaWhere = "";
+    if (req.query.categorie)
+        clauzaWhere = `WHERE categorie='${req.query.categorie}'`;
 
-    client.query(`select * from fructe ${clauzaWhere}`, function (err, rez) {
+    client.query(`SELECT * FROM fructe ${clauzaWhere}`, function (err, rez) {
         if (err) {
             console.log("Eroare", err);
-            afisareEroare(res, 2);
+            return afisareEroare(res, 2);
         }
-        else {
-            client.query("select * from unnest(enum_range(null::tipuri_fructe))", function(err, rezOptiuni){
+
+        client.query("SELECT unnest(enum_range(null::tipuri_fructe)) AS nume", function(err, rezOptiuni) {
+            if (err) {
+                return afisareEroare(res, 2);
+            }
+
+            client.query("SELECT MIN(pret) AS pret_min, MAX(pret) AS pret_max FROM fructe", function(err, rezPret) {
                 if (err) {
-                    afisareEroare(res, 2);
+                    return afisareEroare(res, 2);
                 }
-                else {
-                    res.render("pagini/produse", {
-                        produse: rez.rows,
-                        optiuni: rezOptiuni.rows //vectorul de inregistrari date de SELECT.
+
+                client.query("SELECT MIN(calorii) AS cal_min, MAX(calorii) AS cal_max FROM fructe", function(err, rezCal) {
+                    if (err) {
+                        return afisareEroare(res, 2);
+                    }
+
+                    client.query("SELECT unnest(enum_range(null::moduri_prezentare_fructe)) AS nume", function(err, rezModuri) {
+                        if (err) {
+                            return afisareEroare(res, 2);
+                        }
+
+                        res.render("pagini/produse", {
+                            produse: rez.rows,
+                            optiuni: rezOptiuni.rows,
+                            pret_min: Math.floor(rezPret.rows[0].pret_min),
+                            pret_max: Math.ceil(rezPret.rows[0].pret_max),
+                            cal_min: rezCal.rows[0].cal_min,
+                            cal_max: rezCal.rows[0].cal_max,
+                            moduri: rezModuri.rows
+                        }
+                        );
                     }
                     );
                 }
+                );
             }
             );
         }
+        );
     }
     );
 }
@@ -142,14 +188,14 @@ app.get("/produse", function (req, res) {
 
 
 app.get("/produs/:id", function (req, res) {
-    client.query(`select * from fructe where id=${req.params.id}`, function (err, rez) {
+    client.query(`SELECT * FROM fructe WHERE id=${req.params.id}`, function (err, rez) {
         if (err) {
             console.log("Eroare", err);
-            afisareEroare(res, 2);
+            return afisareEroare(res, 2);
         }
         else {
             if (rez.rowCount==0)
-                afisareEroare(res, 404, "Produs inexistent");
+                return afisareEroare(res, 404, "Produs inexistent");
             else {
                 res.render("pagini/produs", {
                     prod: rez.rows[0]
@@ -201,7 +247,7 @@ app.get("/cale2/:a/:b", function (req, res) {
 
 
 app.get("/eroare", function (req, res) {
-    afisareEroare(res, 404, "Titlu înlocuit!");
+    return afisareEroare(res, 404, "Titlu înlocuit!");
 }
 );
 */
@@ -536,9 +582,8 @@ function compileazaScss(caleScss, caleCss) {
     if (!caleCss) {
         let numeFisExt = path.basename(caleScss);
 
-        /*codul de la curs (functioneaza corect doar daca in numele fisierelor nu exista puncte - fara extensie):
-        let numeFis = numeFisExt.split(".")[0];
-        */
+        /* codul de la curs (functioneaza corect doar daca in numele fisierelor nu exista puncte - fara extensie):
+        let numeFis = numeFisExt.split(".")[0]; */
 
         let numeFis = numeFisExt.replace(/\.scss$/, "");
         caleCss = numeFis + ".css";
@@ -590,6 +635,21 @@ fs.watch(obGlobal.folderScss, function (eveniment, numeFis) {
     }
 }
 );
+
+
+
+//pentru etapa 6:
+function formatDateRomana(date) {
+    const data = new Date(date);
+    const zileSapt = ['Duminică', 'Luni', 'Marți', 'Miercuri', 'Joi', 'Vineri', 'Sâmbătă'];
+    const luni = ['Ianuarie', 'Februarie', 'Martie', 'Aprilie', 'Mai', 'Iunie', 'Iulie', 'August', 'Septembrie',
+                  'Octombrie', 'Noiembrie', 'Decembrie'];
+    const zi = data.getDate();
+    const luna = luni[data.getMonth()];
+    const an = data.getFullYear();
+    const ziSapt = zileSapt[data.getDay()];
+    return `${zi} ${luna} ${an} [${ziSapt}]`;
+}
 
 
 

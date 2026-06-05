@@ -5,7 +5,9 @@ html {
 
 
 
-body {
+
+
+:root {
     --culoare-fundal: #FCE5C1;
     --culoare-fundal-rgb: 252, 229, 193;
     --culoare-contur: #D98C4A;
@@ -18,10 +20,18 @@ body {
     --culoare-detalii-rgb: 95, 123, 74;
     --culoare-link-vizitat: #2B5E3A;
     --culoare-link-vizitat-rgb: 43, 94, 26;
+}
 
+
+
+
+
+body {
     color: var(--culoare-text);
     --margine-pagina: 120px;
 }
+
+
 
 
 
@@ -38,7 +48,23 @@ body.dark {
     --culoare-detalii-rgb: 217, 140, 74;
     --culoare-link-vizitat: #3A2819;
     --culoare-link-vizitat-rgb: 58, 40, 25;
+
+    --bs-body-bg: var(--culoare-fundal);
+    --bs-body-color: var(--culoare-text);
+    --bs-primary: var(--culoare-contur);
+    --bs-primary-rgb: var(--culoare-contur-rgb);
+    --bs-secondary: var(--culoare-detalii);
+    --bs-secondary-rgb: var(--culoare-detalii-rgb);
+    --bs-light: var(--culoare-fundal);
+    --bs-light-rgb: var(--culoare-fundal-rgb);
+    --bs-dark: #1a1a1a;
+    --bs-border-color: var(--culoare-contur);
+    
+    --bs-body-bg-rgb: var(--culoare-fundal-rgb);
+    color-scheme: dark;
 }
+
+
 
 
 
@@ -50,10 +76,24 @@ body.dark {
 
 
 
+
+
+header {
+    position: relative;
+    color: var(--culoare-text);
+    background-color: var(--culoare-fundal);
+}
+
+
+
+
+
 main {
     margin-left: var(--margine-pagina) !important;
     margin-right: var(--margine-pagina) !important;
 }
+
+
 
 
 
@@ -88,6 +128,8 @@ main {
 #diverse {
     grid-area: diverse;
 }
+
+
 
 
 
@@ -133,6 +175,17 @@ main {
     iframe {
         max-width: 100%;
         height: auto;
+    }
+
+    section h2, section h3 {
+        color: var(--culoare-detalii);
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+
+    section p, section ul, section ol {
+        padding: 0;
+        margin: 0 0 1rem 0;
     }
 }
 
@@ -703,33 +756,31 @@ main a {
 
 
 .text-plimbare-container {
+    position: relative;
     width: 100%;
     margin: 1rem 0;
     overflow: hidden;
+    height: 2rem;
 }
 
 
 
 .text-plimbare {
-    display: inline-block;
+    position: absolute;
     white-space: nowrap;
     color: var(--culoare-text);
     font-size: 1.2rem;
     font-weight: bold;
-    padding-left: 100%;
+    left: 100%;
+    transform: translateX(0);
     animation: plimbare 10s linear infinite;
 }
 
 
 
 @keyframes plimbare {
-    0% {
-        transform: translateX(0);
-    }
-
-    100% {
-        transform: translateX(-100%);
-    }
+    0%   { left: 100%; transform: translateX(0); }
+    100% { left: 0%; transform: translateX(-100%); }
 }
 
 
@@ -924,6 +975,383 @@ main a {
 
 
 
+.eticheta {
+    background-color: var(--culoare-detalii);
+    color: white;
+    font-weight: bold;
+    text-align: right;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    white-space: normal;
+    word-wrap: break-word;
+}
+
+
+
+.valoare {
+    text-align: left;
+}
+
+
+
+.caracteristici {
+    list-style: none;
+    margin-top: 1rem;
+    padding: 0;
+    width: 100%;
+    li {
+        display: grid;
+        grid-template-columns: 150px 1fr;
+        gap: 0.5rem;
+        margin-bottom: 0.5rem;
+        align-items: baseline;
+    }
+}
+
+
+
+.produs-coloane {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+
+
+.produs-stanga {
+    flex: 1;
+    img {
+        width: 100%;
+        max-width: 200px;
+        height: auto;
+    }
+}
+
+
+
+.produs-dreapta {
+    flex: 1;
+}
+
+
+
+.grid-produse {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    gap: 2rem;
+    margin-top: 2rem;
+}
+
+
+
+.produs {
+    background-color: var(--culoare-fundal);
+    border: 2px solid var(--culoare-contur);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(var(--culoare-contur-rgb), 0.2);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    
+    &:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 8px 20px rgba(var(--culoare-contur-rgb), 0.4);
+    }
+
+    h3 {
+        margin-top: 0;
+        margin-bottom: 1rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--culoare-detalii);
+        text-align: center;
+        
+        a {
+            color: var(--culoare-detalii);
+            text-decoration: none;
+            font-size: 1.3rem;
+            transition: color 0.3s ease;
+            
+            &:hover {
+                color: var(--culoare-hover);
+                text-decoration: underline;
+            }
+        }
+    }
+
+    .produs-coloane {
+        display: flex;
+        gap: 1.5rem;
+        flex: 1;
+    }
+
+    .produs-stanga {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+
+        img {
+            width: 100%;
+            max-width: 180px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 2px solid var(--culoare-contur);
+            background-color: var(--culoare-fundal);
+            align-self: flex-start;
+        }
+
+        .caracteristici {
+            width: 100%;
+            list-style: none;
+            padding: 0;
+            margin: 0;
+
+            li {
+                margin-bottom: 0.5rem;
+                font-size: 0.95rem;
+                line-height: 1.4;
+
+                .eticheta {
+                    display: inline-block;
+                    background-color: var(--culoare-detalii);
+                    color: white;
+                    font-weight: bold;
+                    padding: 0.2rem 0.5rem;
+                    border-radius: 4px;
+                    margin-right: 0.4rem;
+                }
+
+                .valoare {
+                    color: var(--culoare-text);
+                }
+
+                time {
+                    color: var(--culoare-text);
+                }
+            }
+        }
+    }
+
+    .produs-dreapta {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        min-width: 0;
+        overflow-wrap: break-word;
+        word-break: break-word;
+        hyphens: auto;
+
+        .categorie {
+            font-weight: bold;
+            color: var(--culoare-contur);
+            margin-bottom: 0.5rem;
+        }
+
+        .descriere {
+            color: var(--culoare-text);
+            font-size: 0.95rem;
+            line-height: 1.5;
+            max-width: 100%;
+        }
+    }
+}
+
+
+
+
+
+.produs [class^="val-"] {
+    display: none !important;
+}
+
+
+
+
+
+#art-produs {
+    background-color: var(--culoare-fundal);
+    border: 2px solid var(--culoare-contur);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(var(--culoare-contur-rgb), 0.2);
+    padding: 2rem;
+    max-width: 800px;
+    margin: 2rem auto;
+
+    h3 {
+        color: var(--culoare-detalii);
+        font-size: 1.8rem;
+        text-align: center;
+        margin-top: 0;
+        margin-bottom: 1.5rem;
+        padding-bottom: 0.5rem;
+        border-bottom: 2px solid var(--culoare-detalii);
+    }
+
+    .produs-detalii {
+        display: flex;
+        gap: 2rem;
+        align-items: flex-start;
+    }
+
+    .produs-imagine {
+        flex: 0 0 250px;
+
+        img {
+            width: 100%;
+            border: 2px solid var(--culoare-contur);
+            border-radius: 8px;
+            background-color: var(--culoare-fundal);
+        }
+    }
+
+    .produs-info {
+        flex: 1;
+
+        p {
+            margin-bottom: 0.7rem;
+            font-size: 1.05rem;
+            line-height: 1.5;
+
+            strong {
+                display: inline-block;
+                color: white;
+                background-color: var(--culoare-detalii);
+                font-weight: bold;
+                padding: 0.2rem 0.5rem;
+                border-radius: 4px;
+                margin-right: 0.5rem;
+            }
+        }
+    }
+}
+
+
+
+
+
+#notificare-suma {
+    position: fixed;
+    color: white;
+    background-color: var(--culoare-contur);
+    font-weight: bold;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+}
+
+
+
+
+
+#infoSuma {
+    position: fixed;
+    color: white;
+    background-color: var(--culoare-contur);
+    font-weight: bold;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    padding: 1rem 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+    z-index: 1000;
+}
+
+
+
+
+
+.filtru {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    padding-bottom: 1rem;
+    margin-bottom: 1rem;
+    border-bottom: 1px solid var(--culoare-contur);
+
+    div span, div input {
+        margin-left: 0.5rem;
+    }
+
+    > label {
+        min-width: 120px;
+        padding-top: 0.5rem;
+    }
+
+    &:last-of-type {
+        border-bottom: none;
+    }
+}
+
+
+
+
+
+.form-floating {
+    > label {
+        top: 0;
+        height: auto;
+        padding-top: 0.375rem;;
+    }
+
+    > textarea.form-control {
+        padding-top: 2rem;
+        padding-bottom: 0.5rem;
+        transition: padding-top 0.15s ease;
+
+        &:focus,
+        &:not(:placeholder-shown) {
+            padding-top: 0.5rem;
+        }
+    }
+}
+
+
+
+
+
+.ingredient-rand {
+    display: grid;
+    grid-template-columns: 130px 80px 80px;
+    gap: 0.5rem;
+    margin-bottom: 0.25rem;
+    align-items: center;
+}
+
+
+
+.ingredient-rand .btn {
+    width: 100%;
+}
+
+
+
+
+
+.tema-switch-container {
+    position: fixed;
+    top: 50px;
+    right: 20px;
+    z-index: 1100;
+    background-color: var(--culoare-fundal);
+    padding: 0.4rem 0.6rem;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+}
+
+
+
+
+
 @media screen and (max-width: 1200px) {
     html {
         font-size: 14px;
@@ -1034,6 +1462,35 @@ main a {
             }
         }
     }
+
+    .caracteristici li {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+    }
+
+    .eticheta {
+        text-align: left;
+        display: inline-block;
+        margin-right: 0.5rem;
+    }
+
+    .valoare {
+        display: inline;
+    }
+
+    .grid-produse {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    #art-produs {
+        .produs-detalii {
+            gap: 1rem;
+        }
+
+        .produs-info p {
+            font-size: 0.95rem;
+        }
+    }
 }
 
 
@@ -1140,6 +1597,37 @@ main a {
                 background-color: rgba(var(--culoare-contur-rgb), 0.2);
                 white-space: nowrap;
             }
+        }
+    }
+
+    .caracteristici li {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+    }
+
+    .eticheta {
+        text-align: left;
+        display: inline-block;
+        margin-right: 0.5rem;
+    }
+
+    .valoare {
+        display: inline;
+    }
+
+    .grid-produse {
+        grid-template-columns: 1fr;
+    }
+
+    #art-produs {
+        .produs-detalii {
+            flex-direction: column;
+        }
+
+        .produs-imagine {
+            flex: 0 0 auto;
+            max-width: 250px;
+            margin: 0 auto;
         }
     }
 

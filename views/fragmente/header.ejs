@@ -1,6 +1,7 @@
 <header>
 
     <script src="/resurse/js/tema.js"></script>
+    <script src="/resurse/js/schimba_tema.js"></script>
     
     <nav>
 
@@ -31,8 +32,8 @@
                     <li><a href="/index#calendar_evenimente"><span class="text-icon">Evenimente</span></a></li>
                     <li><a href="/index#tabel_produse"><span class="text-icon">Ofertă produse</span></a></li>
                     <li><a href="/index#intrebari_frecvente"><span class="text-icon">Întrebări</span></a></li>
-                    <li><a href="/index#videoclipuri_cu_beneficii_si_retete"><span class="text-icon">Video
-                                rețete</span></a></li>
+                    <li><a href="/index#videoclipuri_cu_beneficii_si_retete">
+                        <span class="text-icon">Video rețete</span></a></li>
                     <li><a href="/index#playlist_yt"><span class="text-icon">Playlist YouTube</span></a></li>
                 </ul>
 
@@ -58,7 +59,7 @@
 
             <li>
 
-                <a href="#">
+                <a href="/produse">
                     <div id="produse_text" class="text-icon">Produse</div>
                     <div id="produse_icon" class="imagine-icon">
                         <span class="fa-solid fa-barcode"></span>
@@ -67,10 +68,18 @@
 
                 <ul>
                     <li><a href="/produse"><span class="text-icon">Toate</span></a></li>
-                    <li><a href="/produse?tip=uscate"><span class="text-icon">Fructe uscate</span></a></li>
-                    <li><a href="/produse?tip=confiate"><span class="text-icon">Fructe confiate</span></a></li>
-                    <li><a href="/produse?tip=deshidratate"><span class="text-icon">Deshidratate</span></a></li>
-                    <li><a href="/produse?tip=mix"><span class="text-icon">Mixuri</span></a></li>
+
+                    <% if (typeof categorii !== 'undefined') { %>
+
+                        <% for (let categorie of categorii) { %>
+
+                            <li><a href="/produse?categorie=<%= categorie %>"><span class="text-icon">
+                                <%= categorie.charAt(0).toUpperCase() + categorie.slice(1) %></span></a></li>
+
+                        <% } %>
+                        
+                    <% } %>
+                    
                     <li><a href="/galerie_statica"><span class="text-icon">Galerie statică</span></a></li>
                     <li><a href="/galerie_animata"><span class="text-icon">Galerie animată</span></a></li>
                 </ul>
@@ -119,6 +128,14 @@
         Magazinul online „Esența Naturii” <i class="fa-solid fa-seedling fa-bounce"></i>
     </h1>
 
-    <button id="schimba_tema">Schimba tema</button>
+    <div class="tema-switch-container">
+        <div class="form-check form-switch">
+            <input class="form-check-input" type="checkbox" id="switch-tema">
+            <label class="form-check-label" for="switch-tema">
+                <i id="tema-icon" class="bi bi-sun-fill"></i>
+                <span class="d-none d-md-inline">Temă</span>
+            </label>
+        </div>
+    </div>
 
 </header>
